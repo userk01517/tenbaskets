@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #F5ECD7;
+    color: #2C1810;
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 600;
+  }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-thumb { background: #D4A574; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #C4846A; }
+}
+
+@layer utilities {
+  .line-clamp-1 { overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; }
+  .line-clamp-2 { overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  .line-clamp-3 { overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   TICKER — GPU composited, zero JS per frame
+   ══════════════════════════════════════════════════════════════════════ */
+.ticker-wrap {
+  display: flex;
+  width: max-content;
+  animation: ticker-slide 55s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.ticker-wrap:hover { animation-play-state: paused; }
+.ticker-row { display: flex; flex-shrink: 0; }
+@keyframes ticker-slide {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   CARD SHIMMER
+   ══════════════════════════════════════════════════════════════════════ */
+.shimmer-card { position: relative; overflow: hidden; }
+.shimmer-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.09) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0s;
+  pointer-events: none;
+}
+.shimmer-card:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.55s ease-out;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   BUTTON GLOW
+   ══════════════════════════════════════════════════════════════════════ */
+.btn-ripple { position: relative; overflow: hidden; }
+.btn-ripple::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.15) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.btn-ripple:hover::before { opacity: 1; }
+
+.hero-cta {
+  background: transparent;
+  color: #FDF6EC;
+  border: 1px solid rgba(253,246,236,0.55);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.hero-cta:hover,
+.hero-cta:active,
+.hero-cta:focus-visible {
+  background: #C49A4A !important;
+  color: #120A05 !important;
+  border-color: #C49A4A !important;
+  box-shadow: 0 8px 24px rgba(196,154,74,0.22);
+}
+
+.join-cta {
+  color: #D4A574 !important;
+  border-color: #D4A574 !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
+}
+.join-cta:hover,
+.join-cta:active,
+.join-cta:focus-visible {
+  background: #C49A4A !important;
+  color: #120A05 !important;
+  border-color: #C49A4A;
+  box-shadow: 0 8px 24px rgba(196,154,74,0.22);
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   VIDEO FADE-IN
+   ══════════════════════════════════════════════════════════════════════ */
+.video-hero { transition: opacity 1.4s ease-out; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   IMAGE MARQUEE — infinite left scroll, GPU composited, zero JS
+   ══════════════════════════════════════════════════════════════════════ */
+.image-marquee-track {
+  animation: marquee-left 32s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+@keyframes marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-card {
+  transition: none;
+}
+/* ══════════════════════════════════════════════════════════════════════
+   FOOTER BRAND MARQUEE — giant outlined text scrolling left
+   ══════════════════════════════════════════════════════════════════════ */
+/* Waveform */
+@keyframes wave-idle {
+  0%, 100% { transform: scaleY(0.45); }
+  50%       { transform: scaleY(1); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   ORB pulse — opacity only, fully GPU composited, zero JS
+   ══════════════════════════════════════════════════════════════════════ */
+@keyframes orb-a {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 0.9; }
+}
+@keyframes orb-b {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 0.55; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   FOOTER BRAND MARQUEE — giant outlined text scrolling left
+   ══════════════════════════════════════════════════════════════════════ */
+.footer-brand-track {
+  animation: footer-scroll 22s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+@keyframes footer-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
