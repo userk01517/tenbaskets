@@ -76,7 +76,7 @@ export default function ForgotPasswordPage() {
             }}
           />
         ))}
-        <div className="absolute inset-0 bg-[#2C1810]/40" />
+        <div className="absolute inset-0 bg-[#12040A]/40" />
       </div>
 
       {/* Main Card Container */}
@@ -89,7 +89,7 @@ export default function ForgotPasswordPage() {
       >
         
         {/* Left - Forgot Password Form */}
-        <div className="w-full lg:w-1/2 bg-white p-8 lg:p-12 flex items-center justify-center">
+        <div className="w-full lg:w-1/2 bg-[#2D0C19] p-8 lg:p-12 flex items-center justify-center">
           <div className="w-full max-w-sm">
             
             {!isSuccess ? (
@@ -97,13 +97,13 @@ export default function ForgotPasswordPage() {
                 <h3 
                   className="text-3xl font-bold mb-2 text-center" 
                   style={{ 
-                    color: "#2C1810", 
+                    color: "#FFF6F8", 
                     fontFamily: "var(--font-display), Georgia, serif" 
                   }}
                 >
                   Forgot Password?
                 </h3>
-                <p className="text-sm text-center mb-8" style={{ color: "#8B6F5E" }}>
+                <p className="text-sm text-center mb-8" style={{ color: "#C59BA8" }}>
                   No worries, we'll send you reset instructions
                 </p>
 
@@ -115,9 +115,9 @@ export default function ForgotPasswordPage() {
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full px-4 py-3 rounded-lg text-sm outline-none"
                       style={{
-                        border: error ? "1px solid #ef4444" : "1px solid #E5E7EB",
-                        background: "#F9FAFB",
-                        color: "#2C1810"
+                        border: error ? "1px solid #ef4444" : "1px solid #64263E",
+                        background: "#2D0C19",
+                        color: "#FFF6F8"
                       }}
                       placeholder="Enter your email"
                     />
@@ -129,7 +129,7 @@ export default function ForgotPasswordPage() {
                     disabled={isSubmitting}
                     className="w-full py-3 px-6 font-semibold rounded-full text-sm transition-all hover:opacity-90 disabled:opacity-50"
                     style={{
-                      background: "#2C1810",
+                      background: "#12040A",
                       color: "#FFFFFF"
                     }}
                   >
@@ -141,7 +141,7 @@ export default function ForgotPasswordPage() {
                   <Link 
                     href="/login" 
                     className="inline-flex items-center gap-2 text-sm font-medium hover:gap-3 transition-all group"
-                    style={{ color: "#8B6F5E" }}
+                    style={{ color: "#C59BA8" }}
                   >
                     <span className="transition-transform group-hover:-translate-x-1">←</span>
                     Back to Login
@@ -172,25 +172,25 @@ export default function ForgotPasswordPage() {
                   <h3 
                     className="text-3xl font-bold mb-2" 
                     style={{ 
-                      color: "#2C1810", 
+                      color: "#FFF6F8", 
                       fontFamily: "var(--font-display), Georgia, serif" 
                     }}
                   >
                     Check your email
                   </h3>
-                  <p className="text-sm mb-2" style={{ color: "#8B6F5E" }}>
+                  <p className="text-sm mb-2" style={{ color: "#C59BA8" }}>
                     We've sent a password reset link to
                   </p>
-                  <p className="text-sm font-semibold mb-8" style={{ color: "#2C1810" }}>
+                  <p className="text-sm font-semibold mb-8" style={{ color: "#FFF6F8" }}>
                     {email}
                   </p>
 
-                  <p className="text-xs mb-8" style={{ color: "#8B6F5E" }}>
+                  <p className="text-xs mb-8" style={{ color: "#C59BA8" }}>
                     Didn't receive the email?{" "}
                     <button
                       onClick={() => setIsSuccess(false)}
                       className="font-semibold hover:underline"
-                      style={{ color: "#C49A4A" }}
+                      style={{ color: "#D15A7B" }}
                     >
                       Click to resend
                     </button>
@@ -200,7 +200,7 @@ export default function ForgotPasswordPage() {
                     <button
                       className="w-full py-3 px-6 font-semibold rounded-full text-sm transition-all hover:opacity-90"
                       style={{
-                        background: "#2C1810",
+                        background: "#12040A",
                         color: "#FFFFFF"
                       }}
                     >
@@ -218,7 +218,7 @@ export default function ForgotPasswordPage() {
         <div 
           className="w-full lg:w-1/2 relative overflow-hidden flex items-center justify-center p-8 lg:p-12"
           style={{
-            background: "linear-gradient(135deg, rgba(44, 24, 16, 0.95) 0%, rgba(44, 24, 16, 0.85) 100%)",
+            background: "linear-gradient(135deg, rgba(18, 4, 10, 0.95) 0%, rgba(18, 4, 10, 0.85) 100%)",
             backdropFilter: "blur(10px)"
           }}
         >

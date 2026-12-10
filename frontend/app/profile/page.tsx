@@ -121,20 +121,20 @@ export default function ProfilePage() {
   const initials = `${user.first_name?.[0] ?? ""}${user.last_name?.[0] ?? ""}`.toUpperCase() || user.email[0].toUpperCase();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5ECD7]">
+    <div className="min-h-screen flex flex-col bg-[#1A0710]">
       <main className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
 
         {/* Header card */}
-        <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6 mb-6 flex items-center gap-5">
-          <div className="w-16 h-16 rounded-full bg-[#2C1810] text-[#FDF6EC] flex items-center justify-center text-2xl font-bold shrink-0">
+        <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6 mb-6 flex items-center gap-5">
+          <div className="w-16 h-16 rounded-full bg-[#12040A] text-[#FFF6F8] flex items-center justify-center text-2xl font-bold shrink-0">
             {initials}
           </div>
           <div className="min-w-0">
-            <h1 className="text-xl font-bold text-[#2C1810] truncate">
+            <h1 className="text-xl font-bold text-[#FFF6F8] truncate">
               {user.first_name} {user.last_name}
             </h1>
-            <p className="text-[#8B6F5E] text-sm truncate">{user.email}</p>
-            <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-[#EDD9BA] text-[#1A0F08] font-semibold uppercase tracking-wide">
+            <p className="text-[#C59BA8] text-sm truncate">{user.email}</p>
+            <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-[#3A1120] text-[#F1C0CC] font-semibold uppercase tracking-wide">
               {user.role}
             </span>
           </div>
@@ -142,57 +142,57 @@ export default function ProfilePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Personal info */}
-          <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6">
-            <h2 className="font-bold text-[#2C1810] mb-5">Personal Information</h2>
+          <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6">
+            <h2 className="font-bold text-[#FFF6F8] mb-5">Personal Information</h2>
             <form onSubmit={handleSaveProfile} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 {(["first_name", "last_name"] as const).map((field) => (
                   <div key={field}>
-                    <label className="block text-sm font-medium text-[#1A0F08] mb-1 capitalize">
+                    <label className="block text-sm font-medium text-[#F1C0CC] mb-1 capitalize">
                       {field.replace("_", " ")}
                     </label>
                     <input
                       type="text"
                       value={form[field]}
                       onChange={setField(field)}
-                      className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#D4A574] bg-[#FDF6EC] focus:outline-none focus:ring-2 focus:ring-[#D4A574] focus:border-[#C4846A] transition-colors"
+                      className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#64263E] bg-[#2D0C19] focus:outline-none focus:ring-2 focus:ring-[#64263E] focus:border-[#D15A7B] transition-colors"
                     />
                   </div>
                 ))}
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#1A0F08] mb-1">Email</label>
+                <label className="block text-sm font-medium text-[#F1C0CC] mb-1">Email</label>
                 <input
                   type="email"
                   value={user.email}
                   disabled
-                  className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#D4A574] bg-[#EDD9BA] text-[#8B6F5E] cursor-not-allowed"
+                  className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#64263E] bg-[#3A1120] text-[#C59BA8] cursor-not-allowed"
                 />
-                <p className="text-xs text-[#8B6F5E] mt-1">Email cannot be changed.</p>
+                <p className="text-xs text-[#C59BA8] mt-1">Email cannot be changed.</p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#1A0F08] mb-1">Phone</label>
+                <label className="block text-sm font-medium text-[#F1C0CC] mb-1">Phone</label>
                 <input
                   type="tel"
                   value={form.phone}
                   onChange={setField("phone")}
                   placeholder="+977 98XXXXXXXX"
-                  className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#D4A574] bg-[#FDF6EC] focus:outline-none focus:ring-2 focus:ring-[#D4A574] focus:border-[#C4846A] transition-colors"
+                  className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#64263E] bg-[#2D0C19] focus:outline-none focus:ring-2 focus:ring-[#64263E] focus:border-[#D15A7B] transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#1A0F08] mb-1">Username</label>
+                <label className="block text-sm font-medium text-[#F1C0CC] mb-1">Username</label>
                 <input
                   type="text"
                   value={user.username}
                   disabled
-                  className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#D4A574] bg-[#EDD9BA] text-[#8B6F5E] cursor-not-allowed"
+                  className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#64263E] bg-[#3A1120] text-[#C59BA8] cursor-not-allowed"
                 />
               </div>
               <button
                 type="submit"
                 disabled={savingProfile}
-                className="w-full py-2.5 bg-[#2C1810] hover:bg-[#1A0F08] disabled:bg-[#D4A574] text-[#FDF6EC] font-semibold rounded-lg text-sm transition-colors"
+                className="w-full py-2.5 bg-[#12040A] hover:bg-[#10040A] disabled:bg-[#4B1A2F] text-[#FFF6F8] font-semibold rounded-lg text-sm transition-colors"
               >
                 {savingProfile ? (
                   <span className="flex items-center justify-center gap-2">
@@ -211,12 +211,12 @@ export default function ProfilePage() {
 
           <div className="space-y-6">
             {/* Change password */}
-            <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6">
-              <h2 className="font-bold text-[#2C1810] mb-5">Change Password</h2>
+            <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6">
+              <h2 className="font-bold text-[#FFF6F8] mb-5">Change Password</h2>
               <form onSubmit={handleChangePassword} className="space-y-4">
                 {(["old_password", "new_password", "new_password_confirm"] as const).map((field) => (
                   <div key={field}>
-                    <label className="block text-sm font-medium text-[#1A0F08] mb-1">
+                    <label className="block text-sm font-medium text-[#F1C0CC] mb-1">
                       {field === "old_password" ? "Current password" : field === "new_password" ? "New password" : "Confirm new password"}
                     </label>
                     <input
@@ -224,8 +224,8 @@ export default function ProfilePage() {
                       value={pwForm[field]}
                       onChange={setPwField(field)}
                       autoComplete={field === "old_password" ? "current-password" : "new-password"}
-                      className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-colors outline-none focus:ring-2 focus:ring-[#D4A574] ${
-                        pwErrors[field] ? "border-red-400 bg-red-50" : "border-[#D4A574] bg-[#FDF6EC] focus:border-[#C4846A]"
+                      className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-colors outline-none focus:ring-2 focus:ring-[#64263E] ${
+                        pwErrors[field] ? "border-red-400 bg-red-50" : "border-[#64263E] bg-[#2D0C19] focus:border-[#D15A7B]"
                       }`}
                     />
                     {pwErrors[field] && (
@@ -236,7 +236,7 @@ export default function ProfilePage() {
                 <button
                   type="submit"
                   disabled={savingPassword}
-                  className="w-full py-2.5 bg-[#2C1810] hover:bg-[#1A0F08] disabled:bg-[#D4A574] text-[#FDF6EC] font-semibold rounded-lg text-sm transition-colors"
+                  className="w-full py-2.5 bg-[#12040A] hover:bg-[#10040A] disabled:bg-[#4B1A2F] text-[#FFF6F8] font-semibold rounded-lg text-sm transition-colors"
                 >
                   {savingPassword ? "Changing…" : "Change Password"}
                 </button>
@@ -244,8 +244,8 @@ export default function ProfilePage() {
             </div>
 
             {/* Quick links */}
-            <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6">
-              <h2 className="font-bold text-[#2C1810] mb-4">Quick Links</h2>
+            <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6">
+              <h2 className="font-bold text-[#FFF6F8] mb-4">Quick Links</h2>
               <div className="space-y-2">
                 {[
                   { href: "/orders", icon: "📦", label: "My Orders" },
@@ -255,33 +255,33 @@ export default function ProfilePage() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#FDF6EC] transition-colors group"
+                    className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#2D0C19] transition-colors group"
                   >
                     <span className="text-xl">{link.icon}</span>
-                    <span className="text-sm font-medium text-[#1A0F08] group-hover:text-[#1A0F08] transition-colors">
+                    <span className="text-sm font-medium text-[#F1C0CC] group-hover:text-[#F1C0CC] transition-colors">
                       {link.label}
                     </span>
-                    <span className="ml-auto text-[#8B6F5E] group-hover:text-[#2C1810] text-sm">→</span>
+                    <span className="ml-auto text-[#C59BA8] group-hover:text-[#FFF6F8] text-sm">→</span>
                   </Link>
                 ))}
                 {user.role === "INSTRUCTOR" && (
                   <Link
                     href="/instructor/dashboard"
-                    className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F5ECD7] transition-colors group"
+                    className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#1A0710] transition-colors group"
                   >
                     <span className="text-xl">🎓</span>
-                    <span className="text-sm font-medium text-[#1A0F08]">Instructor Dashboard</span>
-                    <span className="ml-auto text-[#C4846A] text-sm">→</span>
+                    <span className="text-sm font-medium text-[#F1C0CC]">Instructor Dashboard</span>
+                    <span className="ml-auto text-[#D15A7B] text-sm">→</span>
                   </Link>
                 )}
                 {user.role === "ADMIN" && (
                   <Link
                     href="/admin"
-                    className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F5ECD7] transition-colors group"
+                    className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#1A0710] transition-colors group"
                   >
                     <span className="text-xl">⚙️</span>
-                    <span className="text-sm font-medium text-[#1A0F08]">Admin Dashboard</span>
-                    <span className="ml-auto text-[#C4846A] text-sm">→</span>
+                    <span className="text-sm font-medium text-[#F1C0CC]">Admin Dashboard</span>
+                    <span className="ml-auto text-[#D15A7B] text-sm">→</span>
                   </Link>
                 )}
               </div>
@@ -290,8 +290,8 @@ export default function ProfilePage() {
         </div>
 
         {/* Account details */}
-        <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6 mt-6">
-          <h2 className="font-bold text-[#2C1810] mb-4">Account Details</h2>
+        <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6 mt-6">
+          <h2 className="font-bold text-[#FFF6F8] mb-4">Account Details</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
               { label: "Member Since", value: new Date(user.date_joined).toLocaleDateString("en-NP", { year: "numeric", month: "long", day: "numeric" }) },
@@ -300,8 +300,8 @@ export default function ProfilePage() {
               { label: "Username", value: `@${user.username}` },
             ].map((item) => (
               <div key={item.label}>
-                <p className="text-xs text-[#8B6F5E] mb-0.5">{item.label}</p>
-                <p className="text-sm font-semibold text-[#1A0F08]">{item.value}</p>
+                <p className="text-xs text-[#C59BA8] mb-0.5">{item.label}</p>
+                <p className="text-sm font-semibold text-[#F1C0CC]">{item.value}</p>
               </div>
             ))}
           </div>

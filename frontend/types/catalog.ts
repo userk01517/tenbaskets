@@ -42,6 +42,7 @@ export interface Product {
   average_rating: number | null;
   review_count: number;
   is_active: boolean;
+  is_customizable?: boolean;
   reviews?: Review[];
   created_at?: string;
 }

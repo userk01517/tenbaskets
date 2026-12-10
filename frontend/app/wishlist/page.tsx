@@ -47,23 +47,23 @@ export default function WishlistPage() {
   return (
     <>
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-2xl font-bold text-[#2C1810] mb-1">My Wishlist</h1>
-        <p className="text-[#8B6F5E] text-sm mb-6">
+        <h1 className="text-2xl font-bold text-[#FFF6F8] mb-1">My Wishlist</h1>
+        <p className="text-[#C59BA8] text-sm mb-6">
           {items.length} saved item{items.length !== 1 ? "s" : ""}
         </p>
 
         {items.length === 0 ? (
           <div className="text-center py-20">
             <div className="text-5xl mb-4">💛</div>
-            <h2 className="text-lg font-semibold text-[#1A0F08] mb-2">
+            <h2 className="text-lg font-semibold text-[#F1C0CC] mb-2">
               Your wishlist is empty
             </h2>
-            <p className="text-[#8B6F5E] text-sm mb-6">
+            <p className="text-[#C59BA8] text-sm mb-6">
               Save products you love to come back to them later.
             </p>
             <Link
               href="/products"
-              className="px-6 py-2.5 bg-[#2C1810] hover:bg-[#1A0F08] text-[#FDF6EC] font-semibold rounded-xl text-sm transition-colors"
+              className="px-6 py-2.5 bg-[#12040A] hover:bg-[#10040A] text-[#FFF6F8] font-semibold rounded-xl text-sm transition-colors"
             >
               Browse Products
             </Link>

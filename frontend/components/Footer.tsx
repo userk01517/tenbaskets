@@ -1,15 +1,16 @@
 ﻿"use client";
 
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 
 const F = {
-  bg:      "#1A0F08",   // rich espresso
-  border:  "#2C1810",
-  cream:   "#F5ECD7",
-  muted:   "#A8907A",
-  rose:    "#C4846A",
-  gold:    "#D4A574",
-  accent:  "#C49A4A",
+  bg:      "#12040A",   // deep burgundy
+  border:  "#4B1A2F",
+  cream:   "#FFF6F8",
+  muted:   "#C59BA8",
+  rose:    "#D15A7B",
+  gold:    "#B9653F",
+  accent:  "#B9653F",
 };
 
 export default function Footer() {
@@ -24,10 +25,7 @@ export default function Footer() {
             {/* Brand Column */}
             <div className="lg:col-span-1">
               <Link href="/" className="inline-block mb-6">
-                <div className="flex items-baseline gap-0 leading-none">
-                  <span style={{ fontFamily:"var(--font-display), Georgia, serif", fontSize:"24px", fontWeight:600, color:F.gold, letterSpacing:"-0.02em" }}>ten</span>
-                  <span style={{ fontFamily:"var(--font-display), Georgia, serif", fontSize:"24px", fontWeight:600, color:F.cream, letterSpacing:"0.01em" }}>baskets</span>
-                </div>
+                <BrandLogo size={28} />
               </Link>
               <p className="text-sm leading-relaxed mb-6" style={{ color: F.muted }}>
                 Where tradition meets taste. Bringing you the finest handcrafted breads and pastries since day one.

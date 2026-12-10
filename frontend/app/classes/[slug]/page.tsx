@@ -35,12 +35,12 @@ function SessionCard({
 }) {
   const date = new Date(session.date + "T" + session.start_time);
   return (
-    <div className={`rounded-xl border p-4 flex items-center justify-between gap-4 ${isBooked ? "border-green-300 bg-green-50" : "border-[#D4A574] bg-[#FDF6EC]"}`}>
+    <div className={`rounded-xl border p-4 flex items-center justify-between gap-4 ${isBooked ? "border-green-300 bg-green-50" : "border-[#64263E] bg-[#2D0C19]"}`}>
       <div>
-        <p className="font-semibold text-[#2C1810] text-sm">
+        <p className="font-semibold text-[#FFF6F8] text-sm">
           {date.toLocaleDateString("en-NP", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
         </p>
-        <p className="text-xs text-[#8B6F5E] mt-0.5">
+        <p className="text-xs text-[#C59BA8] mt-0.5">
           {session.start_time.slice(0, 5)} · {session.seats_left} seat{session.seats_left !== 1 ? "s" : ""} left
           {session.venue && ` · ${session.venue}`}
           {session.meeting_link && " · Online"}
@@ -52,14 +52,14 @@ function SessionCard({
             ✓ Booked
           </span>
         ) : session.is_full ? (
-          <span className="text-xs font-semibold text-[#8B6F5E] bg-[#EDD9BA] px-3 py-1.5 rounded-full">
+          <span className="text-xs font-semibold text-[#C59BA8] bg-[#3A1120] px-3 py-1.5 rounded-full">
             Full
           </span>
         ) : (
           <button
             onClick={() => onBook(session.id)}
             disabled={booking}
-            className="px-4 py-1.5 text-sm font-semibold bg-[#2C1810] hover:bg-[#1A0F08] disabled:bg-[#D4A574] text-[#FDF6EC] rounded-lg transition-colors"
+            className="px-4 py-1.5 text-sm font-semibold bg-[#12040A] hover:bg-[#10040A] disabled:bg-[#4B1A2F] text-[#FFF6F8] rounded-lg transition-colors"
           >
             {booking ? "…" : "Book"}
           </button>
@@ -148,12 +148,12 @@ export default function ClassDetailPage() {
     <>
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
-        <nav className="text-sm text-[#8B6F5E] mb-6 flex items-center gap-1.5">
-          <Link href="/" className="hover:text-[#1A0F08]">Home</Link>
+        <nav className="text-sm text-[#C59BA8] mb-6 flex items-center gap-1.5">
+          <Link href="/" className="hover:text-[#F1C0CC]">Home</Link>
           <span>/</span>
-          <Link href="/classes" className="hover:text-[#1A0F08]">Classes</Link>
+          <Link href="/classes" className="hover:text-[#F1C0CC]">Classes</Link>
           <span>/</span>
-          <span className="text-[#1A0F08] font-medium truncate">{cls.title}</span>
+          <span className="text-[#F1C0CC] font-medium truncate">{cls.title}</span>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -161,7 +161,7 @@ export default function ClassDetailPage() {
           <div className="lg:col-span-2 space-y-8">
             {/* Hero */}
             <div>
-              <div className="relative h-64 sm:h-80 rounded-2xl overflow-hidden bg-[#F5ECD7] mb-6">
+              <div className="relative h-64 sm:h-80 rounded-2xl overflow-hidden bg-[#1A0710] mb-6">
                 {cls.cover_image ? (
                   <Image src={cls.cover_image} alt={cls.title} fill className="object-cover" priority sizes="(max-width: 1024px) 100vw, 66vw" />
                 ) : (
@@ -177,18 +177,18 @@ export default function ClassDetailPage() {
                 <Badge label={`${cls.duration_minutes} min`} variant="stone" />
               </div>
 
-              <h1 className="text-3xl font-bold text-[#2C1810] mb-3">{cls.title}</h1>
+              <h1 className="text-3xl font-bold text-[#FFF6F8] mb-3">{cls.title}</h1>
 
               {/* Instructor */}
               <Link href={`/instructors`} className="flex items-center gap-3 mb-4 group">
-                <div className="w-10 h-10 rounded-full bg-[#2C1810] text-[#FDF6EC] flex items-center justify-center font-bold text-sm">
+                <div className="w-10 h-10 rounded-full bg-[#12040A] text-[#FFF6F8] flex items-center justify-center font-bold text-sm">
                   {cls.instructor.user.first_name[0]}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#2C1810] group-hover:text-[#1A0F08]">
+                  <p className="text-sm font-semibold text-[#FFF6F8] group-hover:text-[#F1C0CC]">
                     {cls.instructor.user.first_name} {cls.instructor.user.last_name}
                   </p>
-                  <p className="text-xs text-[#8B6F5E]">
+                  <p className="text-xs text-[#C59BA8]">
                     {cls.instructor.specialization} · {cls.instructor.years_experience} yrs exp
                     {cls.instructor.is_verified && " · ✓ Verified"}
                   </p>
@@ -196,7 +196,7 @@ export default function ClassDetailPage() {
               </Link>
 
               {cls.description && (
-                <p className="text-[#2C1810] leading-relaxed">{cls.description}</p>
+                <p className="text-[#FFF6F8] leading-relaxed">{cls.description}</p>
               )}
             </div>
 
@@ -204,12 +204,12 @@ export default function ClassDetailPage() {
             {hasMaterials && (
               <section>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-xl font-bold text-[#2C1810]">Required Materials</h2>
+                  <h2 className="text-xl font-bold text-[#FFF6F8]">Required Materials</h2>
                   {/* ★ THE CORE TENBASKETS FEATURE ★ */}
                   <button
                     onClick={handleAddAllMaterials}
                     disabled={addingMaterials}
-                    className="flex items-center gap-2 px-4 py-2 bg-[#2C1810] hover:bg-[#1A0F08] disabled:bg-[#D4A574] text-[#FDF6EC] text-sm font-semibold rounded-xl transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-[#12040A] hover:bg-[#10040A] disabled:bg-[#4B1A2F] text-[#FFF6F8] text-sm font-semibold rounded-xl transition-colors"
                   >
                     {addingMaterials ? (
                       <><Spinner className="h-4 w-4" /> Adding…</>
@@ -218,7 +218,7 @@ export default function ClassDetailPage() {
                     )}
                   </button>
                 </div>
-                <p className="text-sm text-[#8B6F5E] mb-4">
+                <p className="text-sm text-[#C59BA8] mb-4">
                   These products are recommended for this class. Add them all to your cart with one click.
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -233,16 +233,16 @@ export default function ClassDetailPage() {
           {/* Sidebar */}
           <div className="space-y-4">
             {/* Price card */}
-            <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6 sticky top-20">
-              <p className="text-3xl font-bold text-[#2C1810] mb-1">
+            <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6 sticky top-20">
+              <p className="text-3xl font-bold text-[#FFF6F8] mb-1">
                 Rs. {parseFloat(cls.price).toLocaleString()}
               </p>
-              <p className="text-sm text-[#8B6F5E] mb-5">per person</p>
+              <p className="text-sm text-[#C59BA8] mb-5">per person</p>
 
               {/* Upcoming sessions */}
-              <h3 className="font-bold text-[#2C1810] mb-3 text-sm">Upcoming Sessions</h3>
+              <h3 className="font-bold text-[#FFF6F8] mb-3 text-sm">Upcoming Sessions</h3>
               {cls.upcoming_sessions.length === 0 ? (
-                <p className="text-sm text-[#8B6F5E] py-3 text-center">No upcoming sessions.</p>
+                <p className="text-sm text-[#C59BA8] py-3 text-center">No upcoming sessions.</p>
               ) : (
                 <div className="space-y-2 max-h-96 overflow-y-auto">
                   {cls.upcoming_sessions.map((session) => (
@@ -258,12 +258,12 @@ export default function ClassDetailPage() {
               )}
 
               {isAuthenticated && (
-                <Link href="/my-bookings" className="block text-center text-sm text-[#1A0F08] hover:text-[#2C1810] mt-4 font-medium">
+                <Link href="/my-bookings" className="block text-center text-sm text-[#F1C0CC] hover:text-[#FFF6F8] mt-4 font-medium">
                   View my bookings →
                 </Link>
               )}
               {!isAuthenticated && (
-                <Link href="/login" className="block text-center text-sm text-[#8B6F5E] hover:text-[#1A0F08] mt-4">
+                <Link href="/login" className="block text-center text-sm text-[#C59BA8] hover:text-[#F1C0CC] mt-4">
                   Log in to book
                 </Link>
               )}

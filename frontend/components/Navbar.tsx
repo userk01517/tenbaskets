@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
+import BrandLogo from "@/components/BrandLogo";
 import toast from "react-hot-toast";
 import {
   ShoppingBag, ChevronDown, Menu, X, User, Package,
@@ -12,16 +13,16 @@ import {
 } from "lucide-react";
 
 const N = {
-  bg:     "#1A0F08",
-  border: "#2C1810",
-  link:   "#D4A574",
-  hover:  "#F5ECD7",
-  active: "#C49A4A",
-  muted:  "#8B6F5E",
-  gold:   "#C49A4A",
-  cream:  "#FDF6EC",
-  rose:   "#C4846A",
-  drop:   "#120A05",
+  bg:     "#12040A",
+  border: "#4B1A2F",
+  link:   "#EAD9DF",
+  hover:  "#FFF6F8",
+  active: "#D15A7B",
+  muted:  "#C59BA8",
+  gold:   "#B9653F",
+  cream:  "#FFF6F8",
+  rose:   "#D15A7B",
+  drop:   "#10040A",
 };
 
 export default function Navbar({ overlay = false }: { overlay?: boolean }) {
@@ -34,14 +35,13 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
   const navLinks = [
     { href: "/",            label: "Home" },
-    { href: "/products",    label: "Shop" },
+    { href: "/products",    label: "Menu" },
     { href: "/classes",     label: "Classes" },
     { href: "/instructors", label: "Instructors" },
-    { href: "/#gallery",    label: "Gallery" },
+    { href: "/about",       label: "About" },
   ];
 
   const isActive = (href: string) => {
-    if (href === "/#gallery") return false;
     return href === "/" ? pathname === "/" : pathname.startsWith(href);
   };
 
@@ -58,19 +58,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
 
           {/* ── Logo ─────────────────────────────────────────────── */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="flex items-baseline gap-0 leading-none">
-              {overlay ? (
-                <>
-                  <span style={{ fontFamily:"var(--font-display), Georgia, serif", fontSize:"20px", fontWeight:600, color:N.cream, letterSpacing:"-0.04em" }}>10</span>
-                  <span style={{ fontFamily:"var(--font-display), Georgia, serif", fontSize:"20px", fontWeight:600, color:N.cream, letterSpacing:"0.01em" }}>Baskets</span>
-                </>
-              ) : (
-                <>
-                  <span style={{ fontFamily:"var(--font-display), Georgia, serif", fontSize:"20px", fontWeight:600, color:N.gold, letterSpacing:"-0.04em" }}>10</span>
-                  <span style={{ fontFamily:"var(--font-display), Georgia, serif", fontSize:"20px", fontWeight:600, color:N.cream, letterSpacing:"0.01em" }}>Baskets</span>
-                </>
-              )}
-            </div>
+            <BrandLogo />
           </Link>
 
           {/* ── Desktop nav ───────────────────────────────────────── */}
@@ -79,7 +67,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
               <Link key={link.href} href={link.href}
                 className="px-4 py-1.5 text-xs font-semibold tracking-wide rounded-lg transition-colors"
                 style={isActive(link.href)
-                  ? { color: N.gold, background: "rgba(196,154,74,0.12)" }
+                  ? { color: N.gold, background: "rgba(185,101,63,0.12)" }
                   : { color: overlay ? N.cream : N.link }}>
                 {link.label}
               </Link>
@@ -107,7 +95,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                   <span className="text-xs font-semibold">Cart</span>
                   {itemCount > 0 && (
                     <span className="absolute -top-0.5 -right-0.5 w-4 h-4 text-[9px] font-bold rounded-full flex items-center justify-center"
-                      style={{ background: N.rose, color: N.cream }}>
+                      style={{ background: N.gold, color: N.cream }}>
                       {itemCount > 9 ? "9+" : itemCount}
                     </span>
                   )}
@@ -117,7 +105,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                 <div className="relative group">
                   <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold" style={{ color: N.link }}>
                     <span className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold uppercase"
-                      style={{ background: N.rose, color: N.cream }}>
+                      style={{ background: N.gold, color: N.cream }}>
                       {user?.first_name?.[0] ?? user?.email?.[0] ?? "U"}
                     </span>
                     <span className="max-w-[90px] truncate">{user?.first_name || "Account"}</span>
@@ -130,7 +118,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                       <p className="text-[9px] uppercase tracking-widest mb-0.5" style={{ color: N.muted }}>Signed in as</p>
                       <p className="text-xs font-semibold truncate" style={{ color: N.cream }}>{user?.email}</p>
                       <span className="inline-block mt-1 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide"
-                        style={{ background: "rgba(196,132,106,0.2)", color: N.rose }}>{user?.role}</span>
+                        style={{ background: "rgba(209,90,123,0.2)", color: N.rose }}>{user?.role}</span>
                     </div>
                     {[
                       { href:"/profile",     label:"Profile",     Icon: User },
@@ -167,7 +155,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                       <button onClick={handleLogout}
                         className="flex items-center gap-2.5 w-full px-3 py-2 text-xs transition-colors"
                         style={{ color: N.rose }}
-                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(196,132,106,0.1)"; }}
+                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(209,90,123,0.1)"; }}
                         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
                         <LogOut size={13} strokeWidth={1.5} />
                         Logout
@@ -187,19 +175,11 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                 </Link>
                 <Link href="/register">
                   <span className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg cursor-pointer transition-all"
-                    style={{ background: N.rose, color: N.cream }}>
-                    Join 10Baskets
+                    style={{ background: N.gold, color: N.cream }}>
+                    Join TenBaskets
                   </span>
                 </Link>
               </>
-            )}
-            {isAuthenticated && (
-              <Link href="/products">
-                <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg cursor-pointer"
-                  style={{ background: N.rose, color: N.cream }}>
-                  Order Now
-                </span>
-              </Link>
             )}
           </div>
 
@@ -230,7 +210,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                   <Link href="/cart" onClick={() => setMenuOpen(false)}
                     className="flex items-center justify-between px-3 py-2 text-xs" style={{ color: N.link }}>
                     <span>Cart</span>
-                    {itemCount > 0 && <span className="w-5 h-5 text-[9px] font-bold rounded-full flex items-center justify-center" style={{ background: N.rose, color: N.cream }}>{itemCount}</span>}
+                    {itemCount > 0 && <span className="w-5 h-5 text-[9px] font-bold rounded-full flex items-center justify-center" style={{ background: N.gold, color: N.cream }}>{itemCount}</span>}
                   </Link>
                   {[
                     { href:"/profile",     label:"Profile",     Icon: User },
@@ -255,7 +235,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                   </Link>
                   <Link href="/register" onClick={() => setMenuOpen(false)}
                     className="block px-3 py-2 text-xs font-bold" style={{ color: N.rose }}>
-                    Join 10Baskets
+                    Join TenBaskets
                   </Link>
                 </>
               )}

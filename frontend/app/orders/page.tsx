@@ -50,14 +50,14 @@ export default function OrdersPage() {
   return (
     <>
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-2xl font-bold text-[#2C1810] mb-6">My Orders</h1>
+        <h1 className="text-2xl font-bold text-[#FFF6F8] mb-6">My Orders</h1>
 
         {orders.length === 0 ? (
           <div className="text-center py-24">
             <div className="text-5xl mb-4">📦</div>
-            <h2 className="text-lg font-semibold text-[#1A0F08] mb-2">No orders yet</h2>
-            <p className="text-[#8B6F5E] text-sm mb-6">Start shopping and your orders will appear here.</p>
-            <Link href="/products" className="px-6 py-2.5 bg-[#2C1810] hover:bg-[#1A0F08] text-[#FDF6EC] font-semibold rounded-xl text-sm transition-colors">
+            <h2 className="text-lg font-semibold text-[#F1C0CC] mb-2">No orders yet</h2>
+            <p className="text-[#C59BA8] text-sm mb-6">Start shopping and your orders will appear here.</p>
+            <Link href="/products" className="px-6 py-2.5 bg-[#12040A] hover:bg-[#10040A] text-[#FFF6F8] font-semibold rounded-xl text-sm transition-colors">
               Browse Products
             </Link>
           </div>
@@ -68,19 +68,19 @@ export default function OrdersPage() {
                 <Link
                   key={order.id}
                   href={`/orders/${order.order_number}`}
-                  className="block bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] hover:border-[#F5DDD4] hover:shadow-sm transition-all p-5"
+                  className="block bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] hover:border-[#4B122A] hover:shadow-sm transition-all p-5"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#2C1810] text-sm">
+                      <p className="font-semibold text-[#FFF6F8] text-sm">
                         #{order.order_number.slice(0, 8).toUpperCase()}
                       </p>
-                      <p className="text-xs text-[#8B6F5E] mt-0.5">
+                      <p className="text-xs text-[#C59BA8] mt-0.5">
                         {new Date(order.created_at).toLocaleDateString("en-NP", {
                           year: "numeric", month: "long", day: "numeric",
                         })}
                       </p>
-                      <p className="text-xs text-[#8B6F5E] mt-1">
+                      <p className="text-xs text-[#C59BA8] mt-1">
                         {order.item_count} item{order.item_count !== 1 ? "s" : ""} ·{" "}
                         {PAYMENT_METHOD_LABELS[order.payment?.method] ?? "—"}
                       </p>
@@ -90,7 +90,7 @@ export default function OrdersPage() {
                         label={ORDER_STATUS_LABELS[order.status]}
                         variant={STATUS_BADGE[order.status]}
                       />
-                      <p className="font-bold text-[#2C1810] mt-2 text-sm">
+                      <p className="font-bold text-[#FFF6F8] mt-2 text-sm">
                         Rs. {parseFloat(order.total).toLocaleString()}
                       </p>
                     </div>

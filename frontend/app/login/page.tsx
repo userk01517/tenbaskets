@@ -148,7 +148,7 @@ export default function AuthPage() {
             }}
           />
         ))}
-        <div className="absolute inset-0 bg-[#2C1810]/40" />
+        <div className="absolute inset-0 bg-[#12040A]/40" />
       </div>
 
       {/* Main Card Container */}
@@ -169,12 +169,12 @@ export default function AuthPage() {
           
           {/* Login Panel */}
           <div className="w-1/2 flex h-full">
-            <div className="w-full lg:w-1/2 bg-white p-8 lg:p-12 flex items-center justify-center">
+            <div className="w-full lg:w-1/2 bg-[#2D0C19] p-8 lg:p-12 flex items-center justify-center">
               <div className="w-full max-w-sm">
-                <h3 className="text-3xl font-bold mb-2 text-center" style={{ color: "#2C1810", fontFamily: "var(--font-display), Georgia, serif" }}>
+                <h3 className="text-3xl font-bold mb-2 text-center" style={{ color: "#FFF6F8", fontFamily: "var(--font-display), Georgia, serif" }}>
                   Login
                 </h3>
-                <p className="text-sm text-center mb-8" style={{ color: "#8B6F5E" }}>
+                <p className="text-sm text-center mb-8" style={{ color: "#C59BA8" }}>
                   Or use your email address
                 </p>
 
@@ -186,9 +186,9 @@ export default function AuthPage() {
                       onChange={(e) => setLoginForm((f) => ({ ...f, email: e.target.value }))}
                       className="w-full px-4 py-3 rounded-lg text-sm outline-none"
                       style={{
-                        border: errors.login_email ? "1px solid #ef4444" : "1px solid #E5E7EB",
-                        background: "#F9FAFB",
-                        color: "#2C1810"
+                        border: errors.login_email ? "1px solid #ef4444" : "1px solid #64263E",
+                        background: "#2D0C19",
+                        color: "#FFF6F8"
                       }}
                       placeholder="Email"
                     />
@@ -203,9 +203,9 @@ export default function AuthPage() {
                         onChange={(e) => setLoginForm((f) => ({ ...f, password: e.target.value }))}
                         className="w-full px-4 py-3 rounded-lg text-sm outline-none pr-10"
                         style={{
-                          border: errors.login_password ? "1px solid #ef4444" : "1px solid #E5E7EB",
-                          background: "#F9FAFB",
-                          color: "#2C1810"
+                          border: errors.login_password ? "1px solid #ef4444" : "1px solid #64263E",
+                          background: "#2D0C19",
+                          color: "#FFF6F8"
                         }}
                         placeholder="Password"
                       />
@@ -213,7 +213,7 @@ export default function AuthPage() {
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-lg"
-                        style={{ color: "#8B6F5E" }}
+                        style={{ color: "#C59BA8" }}
                       >
                         {showPassword ? "👁️" : "👁️‍🗨️"}
                       </button>
@@ -222,7 +222,7 @@ export default function AuthPage() {
                   </div>
 
                   <div className="text-center">
-                    <Link href="/forgot-password" className="text-xs hover:underline" style={{ color: "#8B6F5E" }}>
+                    <Link href="/forgot-password" className="text-xs hover:underline" style={{ color: "#C59BA8" }}>
                       Forgot password?
                     </Link>
                   </div>
@@ -231,20 +231,20 @@ export default function AuthPage() {
                     type="submit"
                     disabled={isSubmitting}
                     className="w-full py-3 px-6 font-semibold rounded-full text-sm transition-all hover:opacity-90 disabled:opacity-50"
-                    style={{ background: "#2C1810", color: "#FFFFFF" }}
+                    style={{ background: "#12040A", color: "#FFFFFF" }}
                   >
                     {isSubmitting ? "Signing in..." : "LOGIN"}
                   </button>
                 </form>
 
                 <div className="my-6 flex items-center gap-3">
-                  <div className="flex-1 h-px" style={{ background: "#E5E7EB" }} />
-                  <span className="text-xs" style={{ color: "#8B6F5E" }}>or</span>
-                  <div className="flex-1 h-px" style={{ background: "#E5E7EB" }} />
+                  <div className="flex-1 h-px" style={{ background: "#4B1A2F" }} />
+                  <span className="text-xs" style={{ color: "#C59BA8" }}>or</span>
+                  <div className="flex-1 h-px" style={{ background: "#4B1A2F" }} />
                 </div>
 
-                <button type="button" className="w-full py-3 px-4 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-3 hover:bg-gray-50"
-                  style={{ background: "#F9FAFB", border: "1px solid #E5E7EB", color: "#2C1810" }}>
+                <button type="button" className="w-full py-3 px-4 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-3 hover:bg-[#4B1A2F]"
+                  style={{ background: "#2D0C19", border: "1px solid #64263E", color: "#FFF6F8" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                     <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -257,22 +257,22 @@ export default function AuthPage() {
             </div>
 
             <div className="hidden lg:flex w-1/2 items-center justify-center p-8"
-              style={{ background: "#F5ECD7" }}>
-              <div className="text-center max-w-sm" style={{ color: "#2C1810" }}>
+              style={{ background: "#1A0710" }}>
+              <div className="text-center max-w-sm" style={{ color: "#FFF6F8" }}>
                 <h3 className="text-3xl font-bold mb-4" style={{ fontFamily: "var(--font-display), Georgia, serif" }}>
                   Hello there
                 </h3>
-                <p className="text-sm mb-8" style={{ color: "#8B6F5E" }}>
+                <p className="text-sm mb-8" style={{ color: "#C59BA8" }}>
                   Enter your personal details and start your journey with us.
                 </p>
-                <button onClick={toggleMode} className="py-3 px-8 font-semibold rounded-full text-sm transition-all hover:bg-[#2C1810] hover:text-white"
-                  style={{ background: "transparent", color: "#2C1810", border: "2px solid #2C1810" }}>
+                <button onClick={toggleMode} className="py-3 px-8 font-semibold rounded-full text-sm transition-all hover:bg-[#12040A] hover:text-white"
+                  style={{ background: "transparent", color: "#FFF6F8", border: "2px solid #4B1A2F" }}>
                   SIGN UP
                 </button>
                 <div className="flex gap-2 justify-center mt-12">
                   {images.map((_, index) => (
                     <div key={index} className="h-1 rounded-full transition-all duration-500"
-                      style={{ width: currentImageIndex === index ? "32px" : "8px", background: currentImageIndex === index ? "#2C1810" : "rgba(44, 24, 16, 0.3)" }} />
+                      style={{ width: currentImageIndex === index ? "32px" : "8px", background: currentImageIndex === index ? "#12040A" : "rgba(18, 4, 10, 0.3)" }} />
                   ))}
                 </div>
               </div>
@@ -282,33 +282,33 @@ export default function AuthPage() {
           {/* Sign Up Panel */}
           <div className="w-1/2 flex h-full">
             <div className="hidden lg:flex w-1/2 items-center justify-center p-8"
-              style={{ background: "#F5ECD7" }}>
-              <div className="text-center max-w-sm" style={{ color: "#2C1810" }}>
+              style={{ background: "#1A0710" }}>
+              <div className="text-center max-w-sm" style={{ color: "#FFF6F8" }}>
                 <h3 className="text-3xl font-bold mb-4" style={{ fontFamily: "var(--font-display), Georgia, serif" }}>
                   Welcome back
                 </h3>
-                <p className="text-sm mb-8" style={{ color: "#8B6F5E" }}>
+                <p className="text-sm mb-8" style={{ color: "#C59BA8" }}>
                   Sign in to access your account and explore all features.
                 </p>
-                <button onClick={toggleMode} className="py-3 px-8 font-semibold rounded-full text-sm transition-all hover:bg-[#2C1810] hover:text-white"
-                  style={{ background: "transparent", color: "#2C1810", border: "2px solid #2C1810" }}>
+                <button onClick={toggleMode} className="py-3 px-8 font-semibold rounded-full text-sm transition-all hover:bg-[#12040A] hover:text-white"
+                  style={{ background: "transparent", color: "#FFF6F8", border: "2px solid #4B1A2F" }}>
                   LOGIN
                 </button>
                 <div className="flex gap-2 justify-center mt-12">
                   {images.map((_, index) => (
                     <div key={index} className="h-1 rounded-full transition-all duration-500"
-                      style={{ width: currentImageIndex === index ? "32px" : "8px", background: currentImageIndex === index ? "#2C1810" : "rgba(44, 24, 16, 0.3)" }} />
+                      style={{ width: currentImageIndex === index ? "32px" : "8px", background: currentImageIndex === index ? "#12040A" : "rgba(18, 4, 10, 0.3)" }} />
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="w-full lg:w-1/2 bg-white p-8 lg:p-12 flex items-center justify-center">
+            <div className="w-full lg:w-1/2 bg-[#2D0C19] p-8 lg:p-12 flex items-center justify-center">
               <div className="w-full max-w-sm">
-                <h3 className="text-3xl font-bold mb-2 text-center" style={{ color: "#2C1810", fontFamily: "var(--font-display), Georgia, serif" }}>
+                <h3 className="text-3xl font-bold mb-2 text-center" style={{ color: "#FFF6F8", fontFamily: "var(--font-display), Georgia, serif" }}>
                   Sign Up
                 </h3>
-                <p className="text-sm text-center mb-8" style={{ color: "#8B6F5E" }}>
+                <p className="text-sm text-center mb-8" style={{ color: "#C59BA8" }}>
                   Or use your email address
                 </p>
 
@@ -317,7 +317,7 @@ export default function AuthPage() {
                     <input type="text" value={registerForm.full_name}
                       onChange={(e) => setRegisterForm((f) => ({ ...f, full_name: e.target.value }))}
                       className="w-full px-4 py-3 rounded-lg text-sm outline-none"
-                      style={{ border: errors.full_name ? "1px solid #ef4444" : "1px solid #E5E7EB", background: "#F9FAFB", color: "#2C1810" }}
+                      style={{ border: errors.full_name ? "1px solid #ef4444" : "1px solid #64263E", background: "#2D0C19", color: "#FFF6F8" }}
                       placeholder="Full name" />
                     {errors.full_name && <p className="mt-1.5 text-xs text-red-600">{errors.full_name}</p>}
                   </div>
@@ -326,7 +326,7 @@ export default function AuthPage() {
                     <input type="email" value={registerForm.email}
                       onChange={(e) => setRegisterForm((f) => ({ ...f, email: e.target.value }))}
                       className="w-full px-4 py-3 rounded-lg text-sm outline-none"
-                      style={{ border: errors.email ? "1px solid #ef4444" : "1px solid #E5E7EB", background: "#F9FAFB", color: "#2C1810" }}
+                      style={{ border: errors.email ? "1px solid #ef4444" : "1px solid #64263E", background: "#2D0C19", color: "#FFF6F8" }}
                       placeholder="Email address" />
                     {errors.email && <p className="mt-1.5 text-xs text-red-600">{errors.email}</p>}
                   </div>
@@ -336,10 +336,10 @@ export default function AuthPage() {
                       <input type={showPassword ? "text" : "password"} value={registerForm.password}
                         onChange={(e) => setRegisterForm((f) => ({ ...f, password: e.target.value }))}
                         className="w-full px-4 py-3 rounded-lg text-sm outline-none pr-10"
-                        style={{ border: errors.password ? "1px solid #ef4444" : "1px solid #E5E7EB", background: "#F9FAFB", color: "#2C1810" }}
+                        style={{ border: errors.password ? "1px solid #ef4444" : "1px solid #64263E", background: "#2D0C19", color: "#FFF6F8" }}
                         placeholder="Password" />
                       <button type="button" onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-lg" style={{ color: "#8B6F5E" }}>
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-lg" style={{ color: "#C59BA8" }}>
                         {showPassword ? "👁️" : "👁️‍🗨️"}
                       </button>
                     </div>
@@ -348,19 +348,19 @@ export default function AuthPage() {
 
                   <button type="submit" disabled={isSubmitting}
                     className="w-full py-3 px-6 font-semibold rounded-full text-sm transition-all hover:opacity-90 disabled:opacity-50 mt-2"
-                    style={{ background: "#2C1810", color: "#FFFFFF" }}>
+                    style={{ background: "#12040A", color: "#FFFFFF" }}>
                     {isSubmitting ? "Creating account..." : "SIGN UP"}
                   </button>
                 </form>
 
                 <div className="my-6 flex items-center gap-3">
-                  <div className="flex-1 h-px" style={{ background: "#E5E7EB" }} />
-                  <span className="text-xs" style={{ color: "#8B6F5E" }}>or</span>
-                  <div className="flex-1 h-px" style={{ background: "#E5E7EB" }} />
+                  <div className="flex-1 h-px" style={{ background: "#4B1A2F" }} />
+                  <span className="text-xs" style={{ color: "#C59BA8" }}>or</span>
+                  <div className="flex-1 h-px" style={{ background: "#4B1A2F" }} />
                 </div>
 
-                <button type="button" className="w-full py-3 px-4 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-3 hover:bg-gray-50"
-                  style={{ background: "#F9FAFB", border: "1px solid #E5E7EB", color: "#2C1810" }}>
+                <button type="button" className="w-full py-3 px-4 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-3 hover:bg-[#4B1A2F]"
+                  style={{ background: "#2D0C19", border: "1px solid #64263E", color: "#FFF6F8" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                     <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>

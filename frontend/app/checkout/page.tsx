@@ -104,26 +104,26 @@ export default function CheckoutPage() {
   return (
     <>
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-2xl font-bold text-[#2C1810] mb-6">Checkout</h1>
+        <h1 className="text-2xl font-bold text-[#FFF6F8] mb-6">Checkout</h1>
 
         <form onSubmit={handleSubmit} className="flex flex-col lg:flex-row gap-8">
           {/* Left — Address + Payment */}
           <div className="flex-1 space-y-6">
             {/* Delivery address */}
-            <section className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6">
-              <h2 className="font-bold text-[#2C1810] mb-4">Delivery Address</h2>
+            <section className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6">
+              <h2 className="font-bold text-[#FFF6F8] mb-4">Delivery Address</h2>
               <div className="space-y-4">
                 {(["street", "city", "state", "postal_code"] as const).map((field) => (
                   <div key={field}>
-                    <label className="block text-sm font-medium text-[#1A0F08] mb-1 capitalize">
+                    <label className="block text-sm font-medium text-[#F1C0CC] mb-1 capitalize">
                       {field.replace("_", " ")} <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       value={address[field]}
                       onChange={setField(field)}
-                      className={`w-full px-4 py-2.5 text-sm rounded-lg border transition-colors outline-none focus:ring-2 focus:ring-[#D4A574] ${
-                        errors[field] ? "border-red-400 bg-red-50" : "border-[#D4A574] bg-[#FDF6EC] focus:border-[#C4846A]"
+                      className={`w-full px-4 py-2.5 text-sm rounded-lg border transition-colors outline-none focus:ring-2 focus:ring-[#64263E] ${
+                        errors[field] ? "border-red-400 bg-red-50" : "border-[#64263E] bg-[#2D0C19] focus:border-[#D15A7B]"
                       }`}
                       placeholder={
                         field === "street" ? "e.g. 45 Thamel Marg" :
@@ -138,8 +138,8 @@ export default function CheckoutPage() {
             </section>
 
             {/* Payment method */}
-            <section className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6">
-              <h2 className="font-bold text-[#2C1810] mb-4">Payment Method</h2>
+            <section className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6">
+              <h2 className="font-bold text-[#FFF6F8] mb-4">Payment Method</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {PAYMENT_METHODS.map((method) => (
                   <button
@@ -148,8 +148,8 @@ export default function CheckoutPage() {
                     onClick={() => setPaymentMethod(method)}
                     className={`py-3 px-4 rounded-xl border text-sm font-medium transition-colors flex items-center justify-center gap-2 ${
                       paymentMethod === method
-                        ? "border-[#A86848] bg-[#F5ECD7] text-[#1A0F08]"
-                        : "border-[#D4A574] text-[#2C1810] hover:border-[#D4A574] hover:text-[#1A0F08]"
+                        ? "border-[#761634] bg-[#1A0710] text-[#F1C0CC]"
+                        : "border-[#64263E] text-[#FFF6F8] hover:border-[#64263E] hover:text-[#F1C0CC]"
                     }`}
                   >
                     {method === "ESEWA" && <span className="text-base">🟢</span>}
@@ -169,7 +169,7 @@ export default function CheckoutPage() {
                 </div>
               )}
               {paymentMethod !== "COD" && paymentMethod !== "ESEWA" && (
-                <p className="mt-3 text-xs text-[#8B6F5E]">
+                <p className="mt-3 text-xs text-[#C59BA8]">
                   Payment record only — no real transaction is processed.
                 </p>
               )}
@@ -178,21 +178,21 @@ export default function CheckoutPage() {
 
           {/* Right — Order summary */}
           <div className="lg:w-80 shrink-0">
-            <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6 sticky top-20">
-              <h2 className="font-bold text-[#2C1810] mb-4">Order Summary</h2>
+            <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6 sticky top-20">
+              <h2 className="font-bold text-[#FFF6F8] mb-4">Order Summary</h2>
 
               {/* Items */}
               <div className="space-y-2 mb-4 max-h-48 overflow-y-auto">
                 {items.map((item) => (
-                  <div key={item.id} className="flex justify-between text-sm text-[#2C1810]">
+                  <div key={item.id} className="flex justify-between text-sm text-[#FFF6F8]">
                     <span className="truncate mr-2">{item.product.name} ×{item.quantity}</span>
                     <span className="shrink-0">Rs. {parseFloat(item.line_total).toLocaleString()}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-[#EDD9BA] pt-3 space-y-2 text-sm">
-                <div className="flex justify-between text-[#2C1810]">
+              <div className="border-t border-[#4B1A2F] pt-3 space-y-2 text-sm">
+                <div className="flex justify-between text-[#FFF6F8]">
                   <span>Subtotal</span>
                   <span>Rs. {total.toLocaleString()}</span>
                 </div>
@@ -202,7 +202,7 @@ export default function CheckoutPage() {
                     <span>Applied at checkout</span>
                   </div>
                 )}
-                <div className="flex justify-between font-bold text-[#2C1810] text-base pt-2 border-t border-[#EDD9BA]">
+                <div className="flex justify-between font-bold text-[#FFF6F8] text-base pt-2 border-t border-[#4B1A2F]">
                   <span>Total</span>
                   <span>Rs. {total.toLocaleString()}</span>
                 </div>
@@ -211,7 +211,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={placing}
-                className="w-full mt-5 py-3 bg-[#2C1810] hover:bg-[#1A0F08] disabled:bg-[#D4A574] text-[#FDF6EC] font-bold rounded-xl transition-colors flex items-center justify-center gap-2"
+                className="w-full mt-5 py-3 bg-[#12040A] hover:bg-[#10040A] disabled:bg-[#4B1A2F] text-[#FFF6F8] font-bold rounded-xl transition-colors flex items-center justify-center gap-2"
               >
                 {placing ? (
                   <>

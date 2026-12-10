@@ -14,9 +14,9 @@ export const CLASS_LEVEL_LABELS: Record<ClassLevel, string> = {
 };
 
 export const CLASS_LEVEL_COLORS: Record<ClassLevel, string> = {
-  BEGINNER: "bg-green-100 text-green-700",
-  INTERMEDIATE: "bg-amber-100 text-amber-700",
-  ADVANCED: "bg-red-100 text-red-600",
+  BEGINNER: "bg-[#761634] text-white border-b-4 border-[#4B1A2F] shadow-sm",
+  INTERMEDIATE: "bg-[#8F472C] text-white border-b-4 border-[#761634] shadow-sm",
+  ADVANCED: "bg-[#B9653F] text-white border-b-4 border-[#8F472C] shadow-sm",
 };
 
 export const CLASS_MODE_LABELS: Record<ClassMode, string> = {
@@ -58,14 +58,29 @@ export interface BakingClassSummary {
   id: number;
   title: string;
   slug: string;
-  instructor: InstructorProfile;
+  description: string;
+  instructor: {
+    id: number;
+    user: {
+      id: number;
+      first_name: string;
+      last_name: string;
+    };
+    bio: string;
+    profile_picture: string | null;
+  };
   level: ClassLevel;
   price: string;
   duration_minutes: number;
   mode: ClassMode;
   cover_image: string | null;
+  max_students: number;
   upcoming_session_count: number;
-  is_published: boolean;
+  available_sessions?: Array<{
+    date: string;
+    time: string;
+    seats_left: number;
+  }>;
 }
 
 export interface BakingClass extends BakingClassSummary {

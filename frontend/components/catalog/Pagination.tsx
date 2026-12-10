@@ -14,7 +14,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: {
     if (currentPage < totalPages-2) pages.push("...");
     pages.push(totalPages);
   }
-  const btn = { border:"1px solid #EDD9BA", color:"#8B6F5E", background:"#FDF6EC" } as React.CSSProperties;
+  const btn = { border:"1px solid #4B1A2F", color:"#C59BA8", background:"#2D0C19" } as React.CSSProperties;
   return (
     <nav aria-label="Pagination" className="flex items-center justify-center gap-1 mt-8">
       <button onClick={() => onPageChange(currentPage-1)} disabled={currentPage===1}
@@ -25,13 +25,13 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: {
       </button>
       {pages.map((p, i) =>
         p === "..." ? (
-          <span key={`e-${i}`} className="px-2 text-sm" style={{ color:"#8B6F5E" }}>…</span>
+          <span key={`e-${i}`} className="px-2 text-sm" style={{ color:"#C59BA8" }}>…</span>
         ) : (
           <button key={p} onClick={() => onPageChange(p as number)}
             aria-current={p===currentPage?"page":undefined}
             className="w-9 h-9 text-sm rounded-lg font-medium transition-colors"
             style={p===currentPage
-              ? { background:"#2C1810", color:"#F5ECD7" }
+              ? { background:"#12040A", color:"#FFF6F8" }
               : btn}>
             {p}
           </button>

@@ -138,15 +138,15 @@ export default function ProductDetailPage() {
       <>
         <div className="max-w-2xl mx-auto text-center py-24 px-4">
           <div className="text-5xl mb-4">🔍</div>
-          <h1 className="text-2xl font-bold text-[#2C1810] mb-2">
+          <h1 className="text-2xl font-bold text-[#FFF6F8] mb-2">
             Product not found
           </h1>
-          <p className="text-[#8B6F5E] mb-6">
+          <p className="text-[#C59BA8] mb-6">
             This product may have been removed or is no longer available.
           </p>
           <Link
             href="/products"
-            className="px-6 py-2.5 bg-[#2C1810] hover:bg-[#1A0F08] text-[#FDF6EC] rounded-lg font-semibold text-sm transition-colors"
+            className="px-6 py-2.5 bg-[#12040A] hover:bg-[#10040A] text-[#FFF6F8] rounded-lg font-semibold text-sm transition-colors"
           >
             Back to Shop
           </Link>
@@ -163,29 +163,29 @@ export default function ProductDetailPage() {
     <>
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
-        <nav className="text-sm text-[#8B6F5E] mb-6 flex items-center gap-1.5">
-          <Link href="/" className="hover:text-[#1A0F08]">Home</Link>
+        <nav className="text-sm text-[#C59BA8] mb-6 flex items-center gap-1.5">
+          <Link href="/" className="hover:text-[#F1C0CC]">Home</Link>
           <span>/</span>
-          <Link href="/products" className="hover:text-[#1A0F08]">Shop</Link>
+          <Link href="/products" className="hover:text-[#F1C0CC]">Shop</Link>
           {product.category && (
             <>
               <span>/</span>
               <Link
                 href={`/products?category=${product.category.slug}`}
-                className="hover:text-[#1A0F08]"
+                className="hover:text-[#F1C0CC]"
               >
                 {product.category.name}
               </Link>
             </>
           )}
           <span>/</span>
-          <span className="text-[#1A0F08] font-medium truncate">{product.name}</span>
+          <span className="text-[#F1C0CC] font-medium truncate">{product.name}</span>
         </nav>
 
         {/* Main content */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
           {/* Image */}
-          <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#F5ECD7]">
+          <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#1A0710]">
             {product.image ? (
               <Image
                 src={product.image}
@@ -207,19 +207,19 @@ export default function ProductDetailPage() {
             {product.category && (
               <Link
                 href={`/products?category=${product.category.slug}`}
-                className="text-sm text-[#2C1810] hover:text-[#1A0F08] font-medium mb-2"
+                className="text-sm text-[#FFF6F8] hover:text-[#F1C0CC] font-medium mb-2"
               >
                 {product.category.name}
               </Link>
             )}
-            <h1 className="text-3xl font-bold text-[#2C1810] mb-3">
+            <h1 className="text-3xl font-bold text-[#FFF6F8] mb-3">
               {product.name}
             </h1>
 
             {/* Rating */}
             <div className="flex items-center gap-2 mb-4">
               <StarRating rating={product.average_rating} size="md" />
-              <span className="text-sm text-[#8B6F5E]">
+              <span className="text-sm text-[#C59BA8]">
                 {product.average_rating
                   ? `${product.average_rating} / 5`
                   : "No reviews yet"}{" "}
@@ -229,12 +229,12 @@ export default function ProductDetailPage() {
 
             {/* Price */}
             <div className="flex items-baseline gap-3 mb-4">
-              <span className="text-3xl font-bold text-[#2C1810]">
+              <span className="text-3xl font-bold text-[#FFF6F8]">
                 Rs. {parseFloat(product.final_price).toLocaleString()}
               </span>
               {hasDiscount && (
                 <>
-                  <span className="text-lg text-[#8B6F5E] line-through">
+                  <span className="text-lg text-[#C59BA8] line-through">
                     Rs. {parseFloat(product.price).toLocaleString()}
                   </span>
                   <Badge
@@ -259,7 +259,7 @@ export default function ProductDetailPage() {
 
             {/* Description */}
             {product.description && (
-              <p className="text-[#2C1810] text-sm leading-relaxed mb-6">
+              <p className="text-[#FFF6F8] text-sm leading-relaxed mb-6">
                 {product.description}
               </p>
             )}
@@ -268,7 +268,7 @@ export default function ProductDetailPage() {
             <div className="flex gap-3 mt-auto">
               <button
                 disabled={!product.in_stock || addingToCart}
-                className="flex-1 py-3 bg-[#2C1810] hover:bg-[#1A0F08] disabled:bg-[#F5DDD4] disabled:text-[#8B6F5E] text-[#FDF6EC] font-semibold rounded-xl transition-colors"
+                className="flex-1 py-3 bg-[#12040A] hover:bg-[#10040A] disabled:bg-[#4B122A] disabled:text-[#C59BA8] text-[#FFF6F8] font-semibold rounded-xl transition-colors"
                 onClick={handleAddToCart}
               >
                 {addingToCart ? "Adding…" : product.in_stock ? "Add to Cart" : "Out of Stock"}
@@ -279,7 +279,7 @@ export default function ProductDetailPage() {
                 className={`p-3 rounded-xl border transition-colors ${
                   isWishlisted
                     ? "bg-red-50 border-red-200 text-red-500"
-                    : "border-[#D4A574] text-[#8B6F5E] hover:border-red-200 hover:text-red-400"
+                    : "border-[#64263E] text-[#C59BA8] hover:border-red-200 hover:text-red-400"
                 }`}
               >
                 <svg
@@ -302,19 +302,19 @@ export default function ProductDetailPage() {
 
         {/* Reviews section */}
         <section>
-          <h2 className="text-xl font-bold text-[#2C1810] mb-6">
+          <h2 className="text-xl font-bold text-[#FFF6F8] mb-6">
             Reviews ({product.review_count})
           </h2>
 
           {/* Write a review */}
           {isAuthenticated && user?.role === "CUSTOMER" && !hasReviewed && (
-            <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6 mb-6">
-              <h3 className="font-semibold text-[#2C1810] mb-4">
+            <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6 mb-6">
+              <h3 className="font-semibold text-[#FFF6F8] mb-4">
                 Write a Review
               </h3>
               <form onSubmit={handleReviewSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-[#1A0F08] mb-2">
+                  <label className="block text-sm font-medium text-[#F1C0CC] mb-2">
                     Your rating
                   </label>
                   <StarRating
@@ -325,7 +325,7 @@ export default function ProductDetailPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#1A0F08] mb-1">
+                  <label className="block text-sm font-medium text-[#F1C0CC] mb-1">
                     Comment (optional)
                   </label>
                   <textarea
@@ -333,13 +333,13 @@ export default function ProductDetailPage() {
                     onChange={(e) => setReviewComment(e.target.value)}
                     rows={3}
                     placeholder="Share your experience with this product…"
-                    className="w-full px-4 py-2.5 text-sm rounded-lg border border-[#D4A574] bg-[#FDF6EC] focus:outline-none focus:ring-2 focus:ring-[#D4A574] focus:border-[#C4846A] resize-none"
+                    className="w-full px-4 py-2.5 text-sm rounded-lg border border-[#64263E] bg-[#2D0C19] focus:outline-none focus:ring-2 focus:ring-[#64263E] focus:border-[#D15A7B] resize-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={submittingReview}
-                  className="px-6 py-2.5 bg-[#2C1810] hover:bg-[#1A0F08] disabled:bg-[#D4A574] text-[#FDF6EC] font-semibold rounded-lg text-sm transition-colors"
+                  className="px-6 py-2.5 bg-[#12040A] hover:bg-[#10040A] disabled:bg-[#4B1A2F] text-[#FFF6F8] font-semibold rounded-lg text-sm transition-colors"
                 >
                   {submittingReview ? "Submitting…" : "Submit Review"}
                 </button>
@@ -353,18 +353,18 @@ export default function ProductDetailPage() {
               {product.reviews.map((review) => (
                 <div
                   key={review.id}
-                  className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-5"
+                  className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-5"
                 >
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#2C1810] text-[#FDF6EC] flex items-center justify-center text-sm font-bold uppercase">
+                      <div className="w-9 h-9 rounded-full bg-[#12040A] text-[#FFF6F8] flex items-center justify-center text-sm font-bold uppercase">
                         {review.user.first_name?.[0] ?? "U"}
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-[#2C1810]">
+                        <p className="text-sm font-semibold text-[#FFF6F8]">
                           {review.user.first_name} {review.user.last_name}
                         </p>
-                        <p className="text-xs text-[#8B6F5E]">
+                        <p className="text-xs text-[#C59BA8]">
                           {new Date(review.created_at).toLocaleDateString(
                             "en-NP",
                             { year: "numeric", month: "short", day: "numeric" }
@@ -375,7 +375,7 @@ export default function ProductDetailPage() {
                     <StarRating rating={review.rating} size="sm" />
                   </div>
                   {review.comment && (
-                    <p className="text-sm text-[#2C1810] leading-relaxed">
+                    <p className="text-sm text-[#FFF6F8] leading-relaxed">
                       {review.comment}
                     </p>
                   )}
@@ -383,9 +383,9 @@ export default function ProductDetailPage() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-12 bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA]">
+            <div className="text-center py-12 bg-[#2D0C19] rounded-2xl border border-[#4B1A2F]">
               <div className="text-4xl mb-3">⭐</div>
-              <p className="text-[#8B6F5E] text-sm">
+              <p className="text-[#C59BA8] text-sm">
                 No reviews yet. Be the first to review this product!
               </p>
             </div>

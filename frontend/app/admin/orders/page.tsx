@@ -86,19 +86,19 @@ export default function AdminOrdersPage() {
     <>
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
-        <nav className="text-sm text-[#8B6F5E] mb-4 flex items-center gap-1.5">
-          <Link href="/admin" className="hover:text-[#1A0F08]">Admin</Link>
+        <nav className="text-sm text-[#C59BA8] mb-4 flex items-center gap-1.5">
+          <Link href="/admin" className="hover:text-[#F1C0CC]">Admin</Link>
           <span>/</span>
-          <span className="text-[#1A0F08] font-medium">Orders</span>
+          <span className="text-[#F1C0CC] font-medium">Orders</span>
         </nav>
 
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-2xl font-bold text-[#2C1810]">Orders</h1>
+          <h1 className="text-2xl font-bold text-[#FFF6F8]">Orders</h1>
           {/* Status filter */}
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="px-3 py-2 text-sm rounded-xl border border-[#D4A574] bg-[#FDF6EC] focus:outline-none focus:ring-2 focus:ring-[#D4A574]"
+            className="px-3 py-2 text-sm rounded-xl border border-[#64263E] bg-[#2D0C19] focus:outline-none focus:ring-2 focus:ring-[#64263E]"
           >
             <option value="">All statuses</option>
             {ALL_STATUSES.map((s) => (
@@ -110,48 +110,48 @@ export default function AdminOrdersPage() {
         {loading ? (
           <div className="flex justify-center items-center h-64"><Spinner /></div>
         ) : orders.length === 0 ? (
-          <div className="text-center py-20 bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA]">
+          <div className="text-center py-20 bg-[#2D0C19] rounded-2xl border border-[#4B1A2F]">
             <div className="text-5xl mb-4">📦</div>
-            <p className="text-[#8B6F5E]">No orders found.</p>
+            <p className="text-[#C59BA8]">No orders found.</p>
           </div>
         ) : (
           <>
-            <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] overflow-hidden">
+            <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[#EDD9BA] bg-[#FDF6EC]">
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Order</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Customer</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Date</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Total</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Payment</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Status</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Update</th>
+                    <tr className="border-b border-[#4B1A2F] bg-[#2D0C19]">
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Order</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Customer</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Date</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Total</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Payment</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Status</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Update</th>
                     </tr>
                   </thead>
                   <tbody>
                     {orders.map((order) => (
-                      <tr key={order.id} className="border-b border-[#EDD9BA] hover:bg-[#F5ECD7] transition-colors">
+                      <tr key={order.id} className="border-b border-[#4B1A2F] hover:bg-[#1A0710] transition-colors">
                         <td className="px-5 py-3.5">
-                          <p className="font-semibold text-[#2C1810]">#{order.order_number.slice(0, 8).toUpperCase()}</p>
-                          <p className="text-xs text-[#8B6F5E]">{order.item_count} item{order.item_count !== 1 ? "s" : ""}</p>
+                          <p className="font-semibold text-[#FFF6F8]">#{order.order_number.slice(0, 8).toUpperCase()}</p>
+                          <p className="text-xs text-[#C59BA8]">{order.item_count} item{order.item_count !== 1 ? "s" : ""}</p>
                         </td>
-                        <td className="px-5 py-3.5 text-[#2C1810] max-w-[160px]">
+                        <td className="px-5 py-3.5 text-[#FFF6F8] max-w-[160px]">
                           <p className="truncate">{order.user_email}</p>
                         </td>
-                        <td className="px-5 py-3.5 text-[#8B6F5E]">
+                        <td className="px-5 py-3.5 text-[#C59BA8]">
                           {new Date(order.created_at).toLocaleDateString("en-NP", { month: "short", day: "numeric", year: "numeric" })}
                         </td>
-                        <td className="px-5 py-3.5 font-semibold text-[#2C1810]">
+                        <td className="px-5 py-3.5 font-semibold text-[#FFF6F8]">
                           Rs. {parseFloat(order.total).toLocaleString()}
                         </td>
-                        <td className="px-5 py-3.5 text-[#8B6F5E] text-xs">
+                        <td className="px-5 py-3.5 text-[#C59BA8] text-xs">
                           {order.payment ? (
                             <>
                               <p>{PAYMENT_METHOD_LABELS[order.payment.method as keyof typeof PAYMENT_METHOD_LABELS] ?? order.payment.method}</p>
                               <span className={`inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-                                order.payment.status === "PAID" ? "bg-green-100 text-green-700" : "bg-[#EDD9BA] text-[#1A0F08]"
+                                order.payment.status === "PAID" ? "bg-green-100 text-green-700" : "bg-[#3A1120] text-[#F1C0CC]"
                               }`}>
                                 {order.payment.status}
                               </span>
@@ -167,14 +167,14 @@ export default function AdminOrdersPage() {
                               value={order.status}
                               disabled={updatingId === order.order_number}
                               onChange={(e) => handleStatusChange(order, e.target.value as OrderStatus)}
-                              className="text-xs px-2 py-1.5 rounded-lg border border-[#D4A574] bg-[#FDF6EC] focus:outline-none focus:ring-1 focus:ring-[#D4A574] disabled:opacity-50"
+                              className="text-xs px-2 py-1.5 rounded-lg border border-[#64263E] bg-[#2D0C19] focus:outline-none focus:ring-1 focus:ring-[#64263E] disabled:opacity-50"
                             >
                               {ALL_STATUSES.filter((s) => s !== "CANCELLED").map((s) => (
                                 <option key={s} value={s}>{ORDER_STATUS_LABELS[s]}</option>
                               ))}
                             </select>
                           ) : (
-                            <span className="text-xs text-[#8B6F5E]">—</span>
+                            <span className="text-xs text-[#C59BA8]">—</span>
                           )}
                         </td>
                       </tr>

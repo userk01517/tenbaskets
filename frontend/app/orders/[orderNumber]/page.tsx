@@ -47,13 +47,13 @@ function OrderStepper({ order }: { order: Order }) {
   const currentIdx = ORDER_STEPS.indexOf(order.status);
 
   return (
-    <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6">
-      <h2 className="font-bold text-[#2C1810] mb-6">Order Progress</h2>
+    <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6">
+      <h2 className="font-bold text-[#FFF6F8] mb-6">Order Progress</h2>
       <div className="relative">
         {/* Progress line */}
-        <div className="absolute top-4 left-4 right-4 h-0.5 bg-[#EDD9BA]" />
+        <div className="absolute top-4 left-4 right-4 h-0.5 bg-[#3A1120]" />
         <div
-          className="absolute top-4 left-4 h-0.5 bg-[#A86848] transition-all duration-500"
+          className="absolute top-4 left-4 h-0.5 bg-[#761634] transition-all duration-500"
           style={{
             width: `${(currentIdx / (ORDER_STEPS.length - 1)) * (100 - (8 / ORDER_STEPS.length))}%`,
           }}
@@ -70,9 +70,9 @@ function OrderStepper({ order }: { order: Order }) {
                 <div
                   className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold transition-colors ${
                     done
-                      ? "bg-[#A86848] border-[#A86848] text-[#FDF6EC]"
-                      : "bg-[#FDF6EC] border-[#D4A574] text-[#8B6F5E]"
-                  } ${active ? "ring-4 ring-[#EDD9BA]" : ""}`}
+                      ? "bg-[#761634] border-[#761634] text-[#FFF6F8]"
+                      : "bg-[#2D0C19] border-[#64263E] text-[#C59BA8]"
+                  } ${active ? "ring-4 ring-[#4B1A2F]" : ""}`}
                 >
                   {done && idx < currentIdx ? (
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -83,11 +83,11 @@ function OrderStepper({ order }: { order: Order }) {
                   )}
                 </div>
                 <div className="text-center">
-                  <p className={`text-xs font-medium leading-tight ${done ? "text-[#1A0F08]" : "text-[#8B6F5E]"}`}>
+                  <p className={`text-xs font-medium leading-tight ${done ? "text-[#F1C0CC]" : "text-[#C59BA8]"}`}>
                     {ORDER_STATUS_LABELS[step]}
                   </p>
                   {histEntry && (
-                    <p className="text-[10px] text-[#8B6F5E] mt-0.5">
+                    <p className="text-[10px] text-[#C59BA8] mt-0.5">
                       {new Date(histEntry.created_at).toLocaleDateString("en-NP", { month: "short", day: "numeric" })}
                     </p>
                   )}
@@ -157,14 +157,14 @@ export default function OrderDetailPage() {
         <div className="flex items-start justify-between mb-6 gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Link href="/orders" className="text-sm text-[#8B6F5E] hover:text-[#1A0F08]">
+              <Link href="/orders" className="text-sm text-[#C59BA8] hover:text-[#F1C0CC]">
                 ← My Orders
               </Link>
             </div>
-            <h1 className="text-xl font-bold text-[#2C1810]">
+            <h1 className="text-xl font-bold text-[#FFF6F8]">
               Order #{order.order_number.slice(0, 8).toUpperCase()}
             </h1>
-            <p className="text-sm text-[#8B6F5E] mt-0.5">
+            <p className="text-sm text-[#C59BA8] mt-0.5">
               Placed{" "}
               {new Date(order.created_at).toLocaleDateString("en-NP", {
                 year: "numeric", month: "long", day: "numeric",
@@ -192,18 +192,18 @@ export default function OrderDetailPage() {
           {/* Items + totals */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Items */}
-            <div className="md:col-span-2 bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6">
-              <h2 className="font-bold text-[#2C1810] mb-4">Items Ordered</h2>
+            <div className="md:col-span-2 bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6">
+              <h2 className="font-bold text-[#FFF6F8] mb-4">Items Ordered</h2>
               <div className="space-y-3">
                 {order.items.map((item) => (
                   <div key={item.id} className="flex justify-between items-center text-sm">
                     <div>
-                      <p className="font-medium text-[#2C1810]">{item.product_name}</p>
-                      <p className="text-[#8B6F5E] text-xs">
+                      <p className="font-medium text-[#FFF6F8]">{item.product_name}</p>
+                      <p className="text-[#C59BA8] text-xs">
                         Rs. {parseFloat(item.unit_price).toLocaleString()} × {item.quantity}
                       </p>
                     </div>
-                    <p className="font-semibold text-[#2C1810]">
+                    <p className="font-semibold text-[#FFF6F8]">
                       Rs. {parseFloat(item.line_total).toLocaleString()}
                     </p>
                   </div>
@@ -211,8 +211,8 @@ export default function OrderDetailPage() {
               </div>
 
               {/* Totals */}
-              <div className="border-t border-[#EDD9BA] mt-4 pt-4 space-y-1.5 text-sm">
-                <div className="flex justify-between text-[#8B6F5E]">
+              <div className="border-t border-[#4B1A2F] mt-4 pt-4 space-y-1.5 text-sm">
+                <div className="flex justify-between text-[#C59BA8]">
                   <span>Subtotal</span>
                   <span>Rs. {parseFloat(order.subtotal).toLocaleString()}</span>
                 </div>
@@ -222,7 +222,7 @@ export default function OrderDetailPage() {
                     <span>−Rs. {parseFloat(order.discount).toLocaleString()}</span>
                   </div>
                 )}
-                <div className="flex justify-between font-bold text-[#2C1810] text-base pt-2 border-t border-[#EDD9BA]">
+                <div className="flex justify-between font-bold text-[#FFF6F8] text-base pt-2 border-t border-[#4B1A2F]">
                   <span>Total</span>
                   <span>Rs. {parseFloat(order.total).toLocaleString()}</span>
                 </div>
@@ -231,23 +231,23 @@ export default function OrderDetailPage() {
 
             {/* Delivery + payment info */}
             <div className="space-y-4">
-              <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-5">
-                <h3 className="font-semibold text-[#2C1810] mb-3 text-sm">Delivery Address</h3>
-                <div className="text-sm text-[#2C1810] space-y-0.5">
+              <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-5">
+                <h3 className="font-semibold text-[#FFF6F8] mb-3 text-sm">Delivery Address</h3>
+                <div className="text-sm text-[#FFF6F8] space-y-0.5">
                   <p>{order.delivery_address.street}</p>
                   <p>{order.delivery_address.city}, {order.delivery_address.state}</p>
                   <p>{order.delivery_address.postal_code}</p>
                 </div>
               </div>
 
-              <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-5">
-                <h3 className="font-semibold text-[#2C1810] mb-3 text-sm">Payment</h3>
-                <div className="text-sm text-[#2C1810] space-y-1">
+              <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-5">
+                <h3 className="font-semibold text-[#FFF6F8] mb-3 text-sm">Payment</h3>
+                <div className="text-sm text-[#FFF6F8] space-y-1">
                   <p>{PAYMENT_METHOD_LABELS[order.payment?.method]}</p>
                   <span className={`inline-block text-xs px-2 py-0.5 rounded-full font-medium ${
                     order.payment?.status === "PAID"
                       ? "bg-green-100 text-green-700"
-                      : "bg-[#EDD9BA] text-[#1A0F08]"
+                      : "bg-[#3A1120] text-[#F1C0CC]"
                   }`}>
                     {order.payment?.status}
                   </span>

@@ -54,10 +54,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           const freshUser = await authService.getMe();
           setUser(freshUser);
           localStorage.setItem("tb_user", JSON.stringify(freshUser));
-        } catch {
+        } catch (error) {
           // Token invalid or expired and refresh also failed — state was cleared
           // by the interceptor; just clear local user state.
+          // Silently fail if backend is not available (development with mock data)
           setUser(null);
+          console.log("Backend not available - using mock data mode");
         }
       } else {
         setUser(null);

@@ -37,14 +37,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        {/* Preload critical images */}
-        <link rel="preload" as="image" href="/home/k1.jpg" />
-        <link rel="preload" as="image" href="/home/k2.jpg" />
-        <link rel="preload" as="image" href="/home/k3.jpg" />
-        {/* Preload hero video */}
-        <link rel="preload" as="video" href="/hero section/cookies.mp4" />
-      </head>
       <body
         className={`${bodyFont.variable} ${displayFont.variable} antialiased`}
       >
@@ -57,17 +49,17 @@ export default function RootLayout({
                 toastOptions={{
                   duration: 4000,
                   style: {
-                    background: "#FDF6EC",
-                    color: "#2C1810",
+                    background: "#2D0C19",
+                    color: "#FFF6F8",
                     borderRadius: "0.75rem",
-                    border: "1px solid #D4A574",
-                    boxShadow: "0 4px 16px -2px rgba(44,24,16,0.10)",
+                    border: "1px solid #64263E",
+                    boxShadow: "0 4px 16px -2px rgba(16,4,10,0.10)",
                   },
                   success: {
-                    iconTheme: { primary: "#2C1810", secondary: "#FDF6EC" },
+                    iconTheme: { primary: "#B9653F", secondary: "#2D0C19" },
                   },
                   error: {
-                    iconTheme: { primary: "#b04040", secondary: "#FDF6EC" },
+                    iconTheme: { primary: "#b04040", secondary: "#2D0C19" },
                   },
                 }}
               />

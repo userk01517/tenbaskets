@@ -8,11 +8,16 @@ const nextConfig = {
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    unoptimized: false, // Enable optimization
+    unoptimized: false,
   },
   experimental: {
-    optimizeCss: true, // Enable CSS optimization
+    optimizeCss: true,
   },
+  // Optimize production builds
+  compress: true,
+  poweredByHeader: false,
+  reactStrictMode: true,
+  swcMinify: true,
   async headers() {
     return [
       {
@@ -31,10 +36,6 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "font-src 'self' data:",
             ].join("; "),
-          },
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
           },
         ],
       },

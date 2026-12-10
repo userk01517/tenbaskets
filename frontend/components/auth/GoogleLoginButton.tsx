@@ -36,12 +36,12 @@ export default function GoogleLoginButton({
   // If not configured, show a helpful notice instead of crashing
   if (!clientId) {
     return (
-      <div className="w-full text-center py-3 px-4 rounded-lg border border-dashed border-[#D4A574] bg-[#FDF6EC]">
-        <p className="text-xs text-[#8B6F5E] leading-relaxed">
+      <div className="w-full text-center py-3 px-4 rounded-lg border border-dashed border-[#64263E] bg-[#2D0C19]">
+        <p className="text-xs text-[#C59BA8] leading-relaxed">
           Google Sign-In requires a{" "}
-          <span className="font-medium text-[#2C1810]">NEXT_PUBLIC_GOOGLE_CLIENT_ID</span>
+          <span className="font-medium text-[#FFF6F8]">NEXT_PUBLIC_GOOGLE_CLIENT_ID</span>
           {" "}in{" "}
-          <code className="text-[#1A0F08]">.env.local</code>.
+          <code className="text-[#F1C0CC]">.env.local</code>.
           <br />
           See README for setup instructions.
         </p>

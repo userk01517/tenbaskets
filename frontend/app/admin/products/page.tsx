@@ -65,54 +65,54 @@ export default function AdminProductsPage() {
     <>
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
-        <nav className="text-sm text-[#8B6F5E] mb-4 flex items-center gap-1.5">
-          <Link href="/admin" className="hover:text-[#1A0F08]">Admin</Link>
+        <nav className="text-sm text-[#C59BA8] mb-4 flex items-center gap-1.5">
+          <Link href="/admin" className="hover:text-[#F1C0CC]">Admin</Link>
           <span>/</span>
-          <span className="text-[#1A0F08] font-medium">Products</span>
+          <span className="text-[#F1C0CC] font-medium">Products</span>
         </nav>
 
         <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
-          <h1 className="text-2xl font-bold text-[#2C1810]">Products</h1>
+          <h1 className="text-2xl font-bold text-[#FFF6F8]">Products</h1>
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search products…"
-            className="px-4 py-2 text-sm rounded-xl border border-[#D4A574] bg-[#FDF6EC] focus:outline-none focus:ring-2 focus:ring-[#D4A574] w-64"
+            className="px-4 py-2 text-sm rounded-xl border border-[#64263E] bg-[#2D0C19] focus:outline-none focus:ring-2 focus:ring-[#64263E] w-64"
           />
         </div>
 
         {loading ? (
           <div className="flex justify-center items-center h-64"><Spinner /></div>
         ) : products.length === 0 ? (
-          <div className="text-center py-20 bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA]">
+          <div className="text-center py-20 bg-[#2D0C19] rounded-2xl border border-[#4B1A2F]">
             <div className="text-5xl mb-4">🛍️</div>
-            <p className="text-[#8B6F5E]">No products found.</p>
+            <p className="text-[#C59BA8]">No products found.</p>
           </div>
         ) : (
           <>
-            <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] overflow-hidden">
+            <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[#EDD9BA] bg-[#FDF6EC]">
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Product</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Category</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Price</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Stock</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Dietary</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Status</th>
-                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#8B6F5E] uppercase tracking-wide">Action</th>
+                    <tr className="border-b border-[#4B1A2F] bg-[#2D0C19]">
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Product</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Category</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Price</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Stock</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Dietary</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Status</th>
+                      <th className="text-left px-5 py-3 text-xs font-semibold text-[#C59BA8] uppercase tracking-wide">Action</th>
                     </tr>
                   </thead>
                   <tbody>
                     {products.map((product) => {
                       const hasDiscount = product.discount_price && parseFloat(product.discount_price) < parseFloat(product.price);
                       return (
-                        <tr key={product.id} className="border-b border-[#EDD9BA] hover:bg-[#F5ECD7] transition-colors">
+                        <tr key={product.id} className="border-b border-[#4B1A2F] hover:bg-[#1A0710] transition-colors">
                           <td className="px-5 py-3.5">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-lg bg-[#F5ECD7] overflow-hidden shrink-0 relative">
+                              <div className="w-10 h-10 rounded-lg bg-[#1A0710] overflow-hidden shrink-0 relative">
                                 {product.image ? (
                                   <Image src={product.image} alt={product.name} fill className="object-cover" sizes="40px" />
                                 ) : (
@@ -120,7 +120,7 @@ export default function AdminProductsPage() {
                                 )}
                               </div>
                               <div className="min-w-0">
-                                <Link href={`/products/${product.slug}`} className="font-semibold text-[#2C1810] hover:text-[#1A0F08] truncate block max-w-[180px]" target="_blank">
+                                <Link href={`/products/${product.slug}`} className="font-semibold text-[#FFF6F8] hover:text-[#F1C0CC] truncate block max-w-[180px]" target="_blank">
                                   {product.name}
                                 </Link>
                                 {hasDiscount && (
@@ -129,17 +129,17 @@ export default function AdminProductsPage() {
                               </div>
                             </div>
                           </td>
-                          <td className="px-5 py-3.5 text-[#8B6F5E]">
+                          <td className="px-5 py-3.5 text-[#C59BA8]">
                             {product.category?.name ?? "—"}
                           </td>
                           <td className="px-5 py-3.5">
-                            <p className="font-semibold text-[#2C1810]">Rs. {parseFloat(product.final_price).toLocaleString()}</p>
+                            <p className="font-semibold text-[#FFF6F8]">Rs. {parseFloat(product.final_price).toLocaleString()}</p>
                             {hasDiscount && (
-                              <p className="text-xs text-[#8B6F5E] line-through">Rs. {parseFloat(product.price).toLocaleString()}</p>
+                              <p className="text-xs text-[#C59BA8] line-through">Rs. {parseFloat(product.price).toLocaleString()}</p>
                             )}
                           </td>
                           <td className="px-5 py-3.5">
-                            <span className={`font-semibold ${product.stock === 0 ? "text-red-600" : product.stock <= 5 ? "text-[#2C1810]" : "text-[#1A0F08]"}`}>
+                            <span className={`font-semibold ${product.stock === 0 ? "text-red-600" : product.stock <= 5 ? "text-[#FFF6F8]" : "text-[#F1C0CC]"}`}>
                               {product.stock === 0 ? "Out" : product.stock}
                             </span>
                           </td>
@@ -147,7 +147,7 @@ export default function AdminProductsPage() {
                             {product.dietary_info !== "NONE" ? (
                               <Badge label={DIETARY_LABELS[product.dietary_info]} variant="green" />
                             ) : (
-                              <span className="text-[#8B6F5E] text-xs">—</span>
+                              <span className="text-[#C59BA8] text-xs">—</span>
                             )}
                           </td>
                           <td className="px-5 py-3.5">
@@ -162,8 +162,8 @@ export default function AdminProductsPage() {
                               disabled={togglingId === product.id}
                               className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50 ${
                                 product.is_active
-                                  ? "bg-[#EDD9BA] text-[#2C1810] hover:bg-[#D4A574]"
-                                  : "bg-[#2C1810] text-[#FDF6EC] hover:bg-[#1A0F08]"
+                                  ? "bg-[#3A1120] text-[#FFF6F8] hover:bg-[#4B1A2F]"
+                                  : "bg-[#12040A] text-[#FFF6F8] hover:bg-[#10040A]"
                               }`}
                             >
                               {togglingId === product.id ? "…" : product.is_active ? "Deactivate" : "Activate"}

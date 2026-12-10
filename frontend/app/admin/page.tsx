@@ -16,14 +16,14 @@ function StatCard({
   href?: string;
 }) {
   const content = (
-    <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-5 hover:shadow-md transition-shadow">
+    <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-5 hover:shadow-md transition-shadow">
       <div className="flex items-center justify-between mb-3">
         <span className="text-2xl">{icon}</span>
-        {href && <span className="text-xs text-[#2C1810] font-medium">View →</span>}
+        {href && <span className="text-xs text-[#FFF6F8] font-medium">View →</span>}
       </div>
-      <p className="text-2xl font-bold text-[#2C1810]">{value}</p>
-      <p className="text-sm font-medium text-[#2C1810] mt-0.5">{label}</p>
-      {sub && <p className="text-xs text-[#8B6F5E] mt-0.5">{sub}</p>}
+      <p className="text-2xl font-bold text-[#FFF6F8]">{value}</p>
+      <p className="text-sm font-medium text-[#FFF6F8] mt-0.5">{label}</p>
+      {sub && <p className="text-xs text-[#C59BA8] mt-0.5">{sub}</p>}
     </div>
   );
   return href ? <Link href={href}>{content}</Link> : content;
@@ -33,22 +33,22 @@ function StatCard({
 function MonthlySalesChart({ data }: { data: DashboardStats["monthly_sales"] }) {
   const maxRevenue = Math.max(...data.map((d) => d.revenue), 1);
   return (
-    <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6">
-      <h2 className="font-bold text-[#2C1810] mb-1">Monthly Sales</h2>
-      <p className="text-xs text-[#8B6F5E] mb-5">Last 6 months — delivered orders</p>
+    <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6">
+      <h2 className="font-bold text-[#FFF6F8] mb-1">Monthly Sales</h2>
+      <p className="text-xs text-[#C59BA8] mb-5">Last 6 months — delivered orders</p>
       <div className="flex items-end gap-3 h-40">
         {data.map((month) => (
           <div key={month.month} className="flex-1 flex flex-col items-center gap-1">
-            <p className="text-xs font-semibold text-[#1A0F08]">
+            <p className="text-xs font-semibold text-[#F1C0CC]">
               {month.revenue > 0 ? `Rs.${(month.revenue / 1000).toFixed(0)}k` : "—"}
             </p>
-            <div className="w-full bg-[#F5ECD7] rounded-t-lg relative overflow-hidden" style={{ height: "100px" }}>
+            <div className="w-full bg-[#1A0710] rounded-t-lg relative overflow-hidden" style={{ height: "100px" }}>
               <div
-                className="absolute bottom-0 left-0 right-0 bg-[#A86848] rounded-t-lg transition-all duration-700"
+                className="absolute bottom-0 left-0 right-0 bg-[#761634] rounded-t-lg transition-all duration-700"
                 style={{ height: `${(month.revenue / maxRevenue) * 100}%` }}
               />
             </div>
-            <p className="text-[10px] text-[#8B6F5E] text-center leading-tight">{month.month}</p>
+            <p className="text-[10px] text-[#C59BA8] text-center leading-tight">{month.month}</p>
           </div>
         ))}
       </div>
@@ -78,8 +78,8 @@ export default function AdminDashboardPage() {
     <>
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-[#2C1810]">Admin Dashboard</h1>
-          <p className="text-[#8B6F5E] text-sm mt-0.5">TenBaskets platform overview</p>
+          <h1 className="text-2xl font-bold text-[#FFF6F8]">Admin Dashboard</h1>
+          <p className="text-[#C59BA8] text-sm mt-0.5">TenBaskets platform overview</p>
         </div>
 
         {/* Stat cards */}
@@ -116,27 +116,27 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Low stock alert */}
-          <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6">
-            <h2 className="font-bold text-[#2C1810] mb-1">Low Stock Alerts</h2>
-            <p className="text-xs text-[#8B6F5E] mb-4">Products with ≤ 5 units</p>
+          <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6">
+            <h2 className="font-bold text-[#FFF6F8] mb-1">Low Stock Alerts</h2>
+            <p className="text-xs text-[#C59BA8] mb-4">Products with ≤ 5 units</p>
             {stats.low_stock_products.length === 0 ? (
               <div className="text-center py-6">
                 <div className="text-3xl mb-2">✅</div>
-                <p className="text-sm text-[#8B6F5E]">All products are well-stocked.</p>
+                <p className="text-sm text-[#C59BA8]">All products are well-stocked.</p>
               </div>
             ) : (
               <div className="space-y-2">
                 {stats.low_stock_products.map((p) => (
                   <div key={p.id} className="flex items-center justify-between text-sm">
-                    <span className="text-[#1A0F08] truncate mr-2">{p.name}</span>
-                    <span className={`font-bold shrink-0 ${p.stock === 0 ? "text-red-600" : "text-[#2C1810]"}`}>
+                    <span className="text-[#F1C0CC] truncate mr-2">{p.name}</span>
+                    <span className={`font-bold shrink-0 ${p.stock === 0 ? "text-red-600" : "text-[#FFF6F8]"}`}>
                       {p.stock === 0 ? "Out" : `${p.stock} left`}
                     </span>
                   </div>
                 ))}
               </div>
             )}
-            <Link href="/admin/products" className="block text-center text-xs text-[#1A0F08] hover:text-[#2C1810] mt-4 font-medium">
+            <Link href="/admin/products" className="block text-center text-xs text-[#F1C0CC] hover:text-[#FFF6F8] mt-4 font-medium">
               Manage Products →
             </Link>
           </div>
@@ -153,10 +153,10 @@ export default function AdminDashboardPage() {
             <Link
               key={link.href}
               href={link.href}
-              className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-4 text-center hover:border-[#F5DDD4] hover:shadow-sm transition-all"
+              className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-4 text-center hover:border-[#4B122A] hover:shadow-sm transition-all"
             >
               <div className="text-2xl mb-2">{link.icon}</div>
-              <p className="text-sm font-semibold text-[#1A0F08]">{link.label}</p>
+              <p className="text-sm font-semibold text-[#F1C0CC]">{link.label}</p>
             </Link>
           ))}
         </div>

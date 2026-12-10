@@ -13,33 +13,37 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BrandLogo from "@/components/BrandLogo";
+import HeaderInfo from "@/components/HeaderInfo";
 import { catalogService } from "@/services/catalogService";
 import { classesService } from "@/services/classesService";
+import { mockProducts } from "@/data/mockProducts";
+import { mockClasses } from "@/data/mockClasses";
 import { Product } from "@/types/catalog";
 import { BakingClassSummary, CLASS_LEVEL_LABELS } from "@/types/classes";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import toast from "react-hot-toast";
 
-// ── Espresso Café Palette ─────────────────────────────────────────────────────
+// ── Maroon Palette ────────────────────────────────────────────────────────────
 const C = {
-  pageBg:   "#F5ECD7",   // warm parchment
-  card:     "#FDF6EC",   // cream card
-  borderL:  "#EDD9BA",   // soft tan border
-  borderM:  "#D4A574",   // mid tan border
-  muted:    "#8B6F5E",   // muted warm brown
-  sage100:  "#F5DDD4",   // blush light (replaces sage100)
-  sage300:  "#D4A574",   // warm tan (replaces sage300)
-  sage400:  "#C4846A",   // dusty rose (replaces sage400)
-  sage500:  "#A86848",   // terracotta (replaces sage500)
-  olive500: "#2C1810",   // espresso dark (primary buttons)
-  olive600: "#1A0F08",   // near-black espresso
-  olive800: "#2C1810",   // headings
-  olive900: "#120A05",   // footer / hero bg
-  cream:    "#F5ECD7",   // parchment
-  offwhite: "#FDF6EC",   // cream white
-  gold:     "#C49A4A",   // warm gold accent
-  rose:     "#C4846A",   // dusty rose CTA
+  pageBg:   "#1A0710",
+  card:     "#2D0C19",
+  borderL:  "#4B1A2F",
+  borderM:  "#64263E",
+  muted:    "#C59BA8",
+  sage100:  "#4B122A",
+  sage300:  "#64263E",
+  sage400:  "#D15A7B",
+  sage500:  "#761634",
+  olive500: "#8F472C",
+  olive600: "#761634",
+  olive800: "#FFF6F8",
+  olive900: "#10040A",
+  cream:    "#FFF6F8",
+  offwhite: "#FFF6F8",
+  gold:     "#B9653F",
+  rose:     "#D15A7B",
 };
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -80,7 +84,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 
 import { LucideIcon } from "lucide-react";
 
-/** Hover-only gold CTA button */
+/** Hover-only maroon CTA button */
 function CtaButton({ label, Icon, href, anchor }: {
   label: string;
   Icon: LucideIcon;
@@ -96,9 +100,9 @@ function CtaButton({ label, Icon, href, anchor }: {
       whileTap={{ scale:0.97 }}
       className="btn-ripple inline-flex items-center gap-2.5 px-5 py-3 font-bold text-sm rounded-2xl cursor-pointer"
       style={{
-        background: hovered ? "#C49A4A" : "rgba(196,154,74,0.15)",
-        color: hovered ? "#120A05" : "#FDF6EC",
-        border: "1px solid rgba(196,154,74,0.4)",
+        background: hovered ? "#B9653F" : "rgba(185,101,63,0.15)",
+        color: hovered ? "#F1C0CC" : "#FFF6F8",
+        border: "1px solid rgba(185,101,63,0.4)",
         transition: "background 0.2s ease, color 0.2s ease",
       }}>
       <Icon size={15} strokeWidth={2} />
@@ -151,7 +155,7 @@ function Ticker() {
   return (
     <div
       className="w-full overflow-hidden py-2.5 border-b select-none"
-      style={{ background: C.olive900, borderColor: "#2E3318" }}
+      style={{ background: C.olive900, borderColor: C.borderL }}
     >
       {/* ticker-wrap holds two identical rows; CSS moves it by -50% */}
       <div className="ticker-wrap">
@@ -162,9 +166,9 @@ function Ticker() {
               <span
                 key={i}
                 className="text-[11px] font-bold tracking-[0.18em] uppercase inline-flex items-center gap-3 shrink-0 whitespace-nowrap px-6"
-                style={{ color: C.sage300 }}
+                style={{ color: C.muted }}
               >
-                <span style={{ color: C.sage500 }}>✦</span>{item}
+                <span style={{ color: C.rose }}>✦</span>{item}
               </span>
             ))}
           </div>
@@ -193,7 +197,7 @@ function Particles() {
       {PTCL.map((p, i) => (
         <motion.div key={i}
           className="absolute rounded-full"
-          style={{ width: p.w, height: p.w, left: p.l, background: "#D4A574", willChange: "transform, opacity" }}
+          style={{ width: p.w, height: p.w, left: p.l, background: "#4B1A2F", willChange: "transform, opacity" }}
           initial={{ bottom: -8, x: 0, opacity: 0 }}
           animate={{ bottom: "105%", x: p.dx, opacity: [0, 0.45, 0.35, 0] }}
           transition={{ duration: p.dur, delay: p.del, repeat: Infinity, ease: "linear" }}
@@ -210,18 +214,18 @@ function PodcastBar() {
   const [playing, setPlaying] = useState(false);
   const heights = [45,70,35,80,55,65,30,75,50,60,40,85,45,70,35,80,55,65,30,75,50,60,40,85];
   return (
-    <section className="border-b" style={{ background: "#1C1F0F", borderColor: "#2E3318" }}>
+    <section className="border-b" style={{ background: C.card, borderColor: C.borderL }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center gap-6 flex-wrap">
         <div className="flex items-center gap-2 shrink-0">
           <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded"
             style={{ background: C.olive600, color: C.cream }}>NEW EPISODE</span>
-          <span className="text-xs font-semibold" style={{ color: C.sage300 }}>Bakehouse Radio</span>
+          <span className="text-xs font-semibold" style={{ color: C.muted }}>Bakehouse Radio</span>
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-bold truncate" style={{ color: C.offwhite }}>
             "The Sourdough Song: Listen to the Crust Crackle"
           </p>
-          <p className="text-xs mt-0.5" style={{ color: C.sage500 }}>
+          <p className="text-xs mt-0.5" style={{ color: C.muted }}>
             Our head baker walks you through the science of fermentation and flavour.
           </p>
         </div>
@@ -229,7 +233,7 @@ function PodcastBar() {
         <div className="hidden sm:flex items-end gap-0.5 h-8 shrink-0">
           {heights.map((h, i) => (
             <motion.div key={i} className="w-0.5 rounded-full origin-bottom"
-              style={{ height: `${h}%`, background: playing ? C.olive500 : C.sage500 }}
+              style={{ height: `${h}%`, background: playing ? C.olive500 : C.rose }}
               animate={playing ? { scaleY: [0.4, 1, 0.4] } : { scaleY: 0.5 }}
               transition={playing
                 ? { duration: 0.6 + (i % 5) * 0.14, delay: i * 0.04, repeat: Infinity, ease: "easeInOut" }
@@ -239,7 +243,7 @@ function PodcastBar() {
         </div>
         <motion.button whileTap={{ scale: 0.9 }} onClick={() => setPlaying(p => !p)}
           className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center"
-          style={{ background: playing ? C.olive500 : C.sage500 }}>
+          style={{ background: playing ? C.olive500 : C.rose }}>
           {playing
             ? <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" style={{ color: C.cream }}><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
             : <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24" style={{ color: C.cream }}><path d="M8 5v14l11-7z"/></svg>
@@ -275,8 +279,8 @@ function FreshCard({ product }: { product: Product }) {
     <Link href={`/products/${product.slug}`}>
       <motion.div onHoverStart={() => setHovered(true)} onHoverEnd={() => setHovered(false)}
         className="rounded-2xl overflow-hidden border flex flex-col cursor-pointer group"
-        style={{ background: C.offwhite, borderColor: C.borderL }}
-        whileHover={{ y: -6, boxShadow: "0 24px 48px -12px rgba(44,24,16,0.18)" }}
+        style={{ background: C.card, borderColor: C.borderL }}
+        whileHover={{ y: -6, boxShadow: "0 24px 48px -12px rgba(16,4,10,0.18)" }}
         transition={{ type: "spring", stiffness: 300, damping: 24 }}>
         <div className="relative h-52 overflow-hidden" style={{ background: C.borderL }}>
           {product.image
@@ -301,7 +305,7 @@ function FreshCard({ product }: { product: Product }) {
           </AnimatePresence>
         </div>
         <div className="p-4 flex flex-col flex-1">
-          <p className="text-[10px] font-semibold uppercase tracking-widest mb-1" style={{ color: C.sage500 }}>{product.category?.name ?? "Bakery"}</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest mb-1" style={{ color: C.rose }}>{product.category?.name ?? "Bakery"}</p>
           <h3 className="font-bold text-sm leading-snug mb-2 line-clamp-2 transition-colors" style={{ color: C.olive800 }}>{product.name}</h3>
           {product.description && <p className="text-xs leading-relaxed line-clamp-2 mb-3 flex-1" style={{ color: C.muted }}>{product.description}</p>}
           <div className="flex items-center justify-between mt-auto pt-2 border-t" style={{ borderColor: C.borderL }}>
@@ -309,7 +313,7 @@ function FreshCard({ product }: { product: Product }) {
               <span className="font-black text-sm" style={{ color: C.olive800 }}>Rs. {parseFloat(product.final_price).toLocaleString()}</span>
               {hasDisc && <span className="text-xs line-through ml-1.5" style={{ color: C.muted }}>Rs. {parseFloat(product.price).toLocaleString()}</span>}
             </div>
-            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full border" style={{ borderColor: C.borderM, color: C.sage500 }}>View →</span>
+            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full border" style={{ borderColor: C.borderM, color: C.rose }}>View →</span>
           </div>
         </div>
       </motion.div>
@@ -365,7 +369,7 @@ function ReviewsSection() {
         {reviews.length === 0 ? (
           <FadeUp>
             <div className="rounded-2xl py-16 text-center border border-dashed"
-              style={{ borderColor: C.borderM, background: C.offwhite }}>
+              style={{ borderColor: C.borderM, background: C.card }}>
               <div className="text-4xl mb-4 opacity-30">⭐</div>
               <p className="font-semibold text-sm mb-1" style={{ color: C.olive800 }}>
                 No reviews yet
@@ -382,7 +386,7 @@ function ReviewsSection() {
                 <motion.div whileHover={{ y:-4 }}
                   transition={{ type:"spring", stiffness:300, damping:24 }}
                   className="p-7 rounded-2xl flex flex-col gap-4 h-full"
-                  style={{ background:C.offwhite, border:`1px solid ${C.borderL}` }}>
+                  style={{ background:C.card, border:`1px solid ${C.borderL}` }}>
                   <div className="flex gap-1">
                     {Array.from({ length: review.rating }).map((_, s) => (
                       <svg key={s} className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" style={{ color:C.rose }}>
@@ -434,8 +438,7 @@ function BentoGrid() {
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  quality={85}
-                  priority
+                  quality={75}
                 />
               </div>
             </FadeUp>
@@ -448,8 +451,7 @@ function BentoGrid() {
                 alt="TenBaskets Bakehouse interior"
                 fill
                 className="object-cover"
-                quality={85}
-                priority
+                quality={75}
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
@@ -457,7 +459,7 @@ function BentoGrid() {
 
           <FadeUp delay={0.15} className="h-full">
             <div className="rounded-2xl p-7 flex flex-col justify-between h-full"
-              style={{ background:C.offwhite, minHeight:"220px" }}>
+              style={{ background:C.card, minHeight:"220px" }}>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.22em] mb-5" style={{ color:C.rose }}>Opening Hours</p>
                 <div className="space-y-4">
@@ -478,18 +480,18 @@ function BentoGrid() {
 
           <FadeUp delay={0.2} className="h-full">
             <div className="rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden h-full"
-              style={{ background:C.olive800, minHeight:"220px" }}>
+              style={{ background:C.card, minHeight:"220px" }}>
               <svg className="absolute right-0 top-0 h-full w-1/2 opacity-20" viewBox="0 0 200 200" fill="none">
-                <line x1="40"  y1="0"   x2="40"  y2="200" stroke="#D4B896" strokeWidth="1"/>
-                <line x1="80"  y1="0"   x2="80"  y2="200" stroke="#D4B896" strokeWidth="1"/>
-                <line x1="120" y1="0"   x2="120" y2="200" stroke="#D4B896" strokeWidth="1"/>
-                <line x1="160" y1="0"   x2="160" y2="200" stroke="#D4B896" strokeWidth="1"/>
-                <line x1="0"   y1="40"  x2="200" y2="40"  stroke="#D4B896" strokeWidth="1"/>
-                <line x1="0"   y1="80"  x2="200" y2="80"  stroke="#D4B896" strokeWidth="1"/>
-                <line x1="0"   y1="120" x2="200" y2="120" stroke="#D4B896" strokeWidth="1"/>
-                <line x1="0"   y1="160" x2="200" y2="160" stroke="#D4B896" strokeWidth="1"/>
-                <circle cx="110" cy="95" r="6" fill="#C4846A"/>
-                <line x1="110" y1="101" x2="110" y2="115" stroke="#C4846A" strokeWidth="2"/>
+                <line x1="40"  y1="0"   x2="40"  y2="200" stroke="#C59BA8" strokeWidth="1"/>
+                <line x1="80"  y1="0"   x2="80"  y2="200" stroke="#C59BA8" strokeWidth="1"/>
+                <line x1="120" y1="0"   x2="120" y2="200" stroke="#C59BA8" strokeWidth="1"/>
+                <line x1="160" y1="0"   x2="160" y2="200" stroke="#C59BA8" strokeWidth="1"/>
+                <line x1="0"   y1="40"  x2="200" y2="40"  stroke="#C59BA8" strokeWidth="1"/>
+                <line x1="0"   y1="80"  x2="200" y2="80"  stroke="#C59BA8" strokeWidth="1"/>
+                <line x1="0"   y1="120" x2="200" y2="120" stroke="#C59BA8" strokeWidth="1"/>
+                <line x1="0"   y1="160" x2="200" y2="160" stroke="#C59BA8" strokeWidth="1"/>
+                <circle cx="110" cy="95" r="6" fill="#D15A7B"/>
+                <line x1="110" y1="101" x2="110" y2="115" stroke="#D15A7B" strokeWidth="2"/>
               </svg>
               <div className="relative z-10">
                 <p className="text-[10px] font-bold uppercase tracking-[0.22em] mb-3" style={{ color:C.sage300 }}>Find us here</p>
@@ -497,8 +499,8 @@ function BentoGrid() {
                   Fhulbari-11, Pokhara<br />Gandaki Province, Nepal
                 </p>
                 <div className="mt-3 space-y-1">
-                  <p className="text-xs" style={{ color:"rgba(253,246,236,0.6)" }}>🏪 10Baskets Bakehouse — Daily 6:00 AM – 6:00 PM</p>
-                  <p className="text-xs" style={{ color:"rgba(253,246,236,0.6)" }}>🎓 Baking Class — Daily 7:00 AM – 8:00 PM</p>
+                  <p className="text-xs" style={{ color:"rgba(248,250,252,0.6)" }}>🏪 10Baskets Bakehouse — Daily 6:00 AM – 6:00 PM</p>
+                  <p className="text-xs" style={{ color:"rgba(248,250,252,0.6)" }}>🎓 Baking Class — Daily 7:00 AM – 8:00 PM</p>
                 </div>
               </div>
               <div className="relative z-10 mt-6">
@@ -507,7 +509,7 @@ function BentoGrid() {
                     className="inline-flex items-stretch overflow-hidden cursor-pointer"
                     style={{ border:`2px solid ${C.offwhite}` }}>
                     <span className="px-4 py-2.5 text-xs font-bold uppercase tracking-widest" style={{ color:C.offwhite }}>Get Directions</span>
-                    <span className="flex items-center justify-center px-3" style={{ background:C.offwhite, color:C.olive800 }}>
+                    <span className="flex items-center justify-center px-3" style={{ background:C.rose, color:C.pageBg }}>
                       <ArrowRight size={14} strokeWidth={2.5} />
                     </span>
                   </motion.div>
@@ -524,8 +526,7 @@ function BentoGrid() {
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 33vw"
-                quality={85}
-                priority
+                quality={75}
               />
             </div>
           </FadeUp>
@@ -562,7 +563,8 @@ function ImageMarquee() {
         {all.map((img, i) => (
           <div
             key={i}
-            className="marquee-card shrink-0 rounded-2xl overflow-hidden relative cursor-pointer"
+            aria-hidden={i >= MARQUEE_IMAGES.length}
+            className="marquee-card shrink-0 rounded-2xl overflow-hidden relative"
             style={{
               width:  "clamp(220px, 22vw, 300px)",
               height: "clamp(260px, 26vw, 340px)",
@@ -571,7 +573,7 @@ function ImageMarquee() {
           >
             <Image
               src={img.img}
-              alt={img.label}
+              alt={i < MARQUEE_IMAGES.length ? img.label : ""}
               fill
               className="object-cover"
               sizes="(max-width: 768px) 50vw, 25vw"
@@ -589,10 +591,8 @@ function ImageMarquee() {
 // MENU SECTION — "From Our Menu" — 6 random products, reference layout
 // ══════════════════════════════════════════════════════════════════════════════
 function MenuSection({ products }: { products: Product[] }) {
-  // Show only products from backend — no mock data
-  const items = products.length >= 6
-    ? [...products].sort(() => Math.random() - 0.5).slice(0, 6)
-    : products;
+  // Show first 6 products - no randomization
+  const items = products.slice(0, 6);
 
   return (
     <section className="py-20 px-4 sm:px-8 lg:px-12" style={{ background: C.pageBg }}>
@@ -623,7 +623,7 @@ function MenuSection({ products }: { products: Product[] }) {
         {items.length === 0 ? (
           <FadeUp>
             <div className="rounded-2xl py-16 text-center border border-dashed"
-              style={{ borderColor: C.borderM, background: C.offwhite }}>
+              style={{ borderColor: C.borderM, background: C.card }}>
               <div className="text-4xl mb-4 opacity-30">🍞</div>
               <p className="font-semibold text-sm mb-1" style={{ color: C.olive800 }}>
                 No menu items yet
@@ -637,7 +637,7 @@ function MenuSection({ products }: { products: Product[] }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
             {items.map((item, i) => (
               <FadeUp key={"menu-" + i} delay={i * 0.07}>
-                <Link href={`/products/${item.slug}`}>
+                <Link href="/products">
                   <motion.div
                     whileHover={{ y: -4 }}
                     transition={{ type:"spring", stiffness:300, damping:24 }}
@@ -645,14 +645,17 @@ function MenuSection({ products }: { products: Product[] }) {
                   >
                     {/* Image */}
                     <div
-                      className="w-full overflow-hidden rounded-xl mb-4"
-                      style={{ aspectRatio:"4/3", background:`linear-gradient(135deg, ${C.borderL}, #C4846A)` }}
+                      className="relative w-full overflow-hidden rounded-xl mb-4"
+                      style={{ aspectRatio:"4/3", background:`linear-gradient(135deg, ${C.borderL}, #D15A7B)` }}
                     >
                       {item.image ? (
-                        <img
+                        <Image
                           src={item.image}
                           alt={item.name}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          quality={75}
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-6xl">
@@ -663,7 +666,7 @@ function MenuSection({ products }: { products: Product[] }) {
 
                     {/* Info row */}
                     <div className="flex items-start justify-between gap-3 mb-1.5">
-                      <h3 className="font-display font-bold text-base leading-tight transition-colors group-hover:text-[#C4846A]"
+                      <h3 className="font-display font-bold text-base leading-tight transition-colors group-hover:text-[#D15A7B]"
                         style={{ color: C.olive800 }}>
                         {item.name}
                       </h3>
@@ -687,19 +690,16 @@ function MenuSection({ products }: { products: Product[] }) {
         {items.length > 0 && (
           <FadeUp className="mt-12 text-center">
             <Link href="/products">
-              <motion.span
-              whileHover={{ scale:1.03 }} whileTap={{ scale:0.97 }}
-              className="inline-flex items-stretch overflow-hidden rounded-xl cursor-pointer"
-              style={{ border:`2px solid ${C.olive800}` }}>
-              <span className="px-6 py-3 text-xs font-bold uppercase tracking-widest"
-                style={{ color:C.olive800 }}>View Full Menu</span>
-              <span className="flex items-center justify-center px-3"
-                style={{ background:C.olive800, color:C.offwhite }}>
-                <ArrowRight size={14} strokeWidth={2.5} />
-              </span>
-            </motion.span>
-          </Link>
-        </FadeUp>
+              <motion.button
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest cursor-pointer shadow-md hover:shadow-lg transition-all"
+                style={{ background: C.card, color: C.olive800, border: `1px solid ${C.borderM}` }}
+              >
+                View Full Menu
+              </motion.button>
+            </Link>
+          </FadeUp>
         )}
       </div>
     </section>
@@ -710,10 +710,8 @@ function MenuSection({ products }: { products: Product[] }) {
 // BAKING CLASSES SECTION — 3 random classes
 // ══════════════════════════════════════════════════════════════════════════════
 function BakingClassesSection({ classes }: { classes: BakingClassSummary[] }) {
-  // Show up to 3 random classes
-  const displayClasses = classes.length >= 3
-    ? [...classes].sort(() => Math.random() - 0.5).slice(0, 3)
-    : classes;
+  // Show first 3 classes - no randomization
+  const displayClasses = classes.slice(0, 3);
 
   return (
     <section className="py-20 px-4 sm:px-8 lg:px-12" style={{ background: C.pageBg }}>
@@ -742,7 +740,7 @@ function BakingClassesSection({ classes }: { classes: BakingClassSummary[] }) {
         {displayClasses.length === 0 ? (
           <FadeUp>
             <div className="rounded-2xl py-16 text-center border border-dashed"
-              style={{ borderColor: C.borderM, background: C.offwhite }}>
+              style={{ borderColor: C.borderM, background: C.card }}>
               <div className="text-4xl mb-4 opacity-30">🎓</div>
               <p className="font-semibold text-sm mb-1" style={{ color: C.olive800 }}>
                 No classes available yet
@@ -756,15 +754,15 @@ function BakingClassesSection({ classes }: { classes: BakingClassSummary[] }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayClasses.map((cls, i) => (
               <FadeUp key={cls.id} delay={i * 0.1}>
-                <Link href={`/classes/${cls.slug}`}>
+                <Link href="/classes">
                   <motion.div
-                    whileHover={{ y: -6, boxShadow: "0 20px 40px -10px rgba(44,24,16,0.18)" }}
+                    whileHover={{ y: -6, boxShadow: "0 20px 40px -10px rgba(16,4,10,0.18)" }}
                     transition={{ type: "spring", stiffness: 300, damping: 24 }}
                     className="rounded-2xl overflow-hidden border group cursor-pointer flex flex-col h-full"
-                    style={{ background: C.offwhite, borderColor: C.borderL }}
+                    style={{ background: C.card, borderColor: C.borderL }}
                   >
                     {/* Cover Image */}
-                    <div className="relative h-48 overflow-hidden" style={{ background: "linear-gradient(135deg,#C4846A,#8C6420)" }}>
+                    <div className="relative h-48 overflow-hidden" style={{ background: `linear-gradient(135deg,${C.rose},${C.olive500})` }}>
                       {cls.cover_image ? (
                         <Image
                           src={cls.cover_image}
@@ -778,7 +776,7 @@ function BakingClassesSection({ classes }: { classes: BakingClassSummary[] }) {
                           🎓
                         </div>
                       )}
-                      <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(26,15,8,0.6) 0%, transparent 60%)" }} />
+                      <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(16,4,10,0.6) 0%, transparent 60%)" }} />
                       <div className="absolute bottom-3 left-3 flex gap-1.5">
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full"
                           style={{ background: C.olive500, color: C.cream }}>
@@ -786,7 +784,7 @@ function BakingClassesSection({ classes }: { classes: BakingClassSummary[] }) {
                         </span>
                         {cls.upcoming_session_count > 0 && (
                           <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-                            style={{ background: "rgba(212,223,203,0.85)", color: C.olive800 }}>
+                            style={{ background: "#F8E1E7", color: "#761634" }}>
                             {cls.upcoming_session_count} sessions
                           </span>
                         )}
@@ -795,10 +793,6 @@ function BakingClassesSection({ classes }: { classes: BakingClassSummary[] }) {
 
                     {/* Info */}
                     <div className="p-5 flex flex-col flex-1">
-                      <p className="text-[10px] font-semibold uppercase tracking-widest mb-1"
-                        style={{ color: C.sage500 }}>
-                        {cls.instructor.user.first_name} {cls.instructor.user.last_name}
-                      </p>
                       <h3 className="font-bold text-sm leading-snug mb-3 line-clamp-2"
                         style={{ color: C.olive800 }}>
                         {cls.title}
@@ -809,7 +803,7 @@ function BakingClassesSection({ classes }: { classes: BakingClassSummary[] }) {
                           Rs. {parseFloat(cls.price).toLocaleString()}
                         </span>
                         <span className="text-[10px] font-bold px-3 py-1 rounded-full"
-                          style={{ background: C.sage100, color: C.olive600 }}>
+                          style={{ background: C.olive500, color: C.cream }}>
                           Book →
                         </span>
                       </div>
@@ -825,21 +819,14 @@ function BakingClassesSection({ classes }: { classes: BakingClassSummary[] }) {
         {displayClasses.length > 0 && (
           <FadeUp className="mt-12 text-center">
             <Link href="/classes">
-              <motion.span
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-stretch overflow-hidden rounded-xl cursor-pointer"
-                style={{ border: `2px solid ${C.olive800}` }}
+              <motion.button
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest cursor-pointer shadow-md hover:shadow-lg transition-all"
+                style={{ background: C.card, color: C.olive800, border: `1px solid ${C.borderM}` }}
               >
-                <span className="px-6 py-3 text-xs font-bold uppercase tracking-widest"
-                  style={{ color: C.olive800 }}>
-                  View All Classes
-                </span>
-                <span className="flex items-center justify-center px-3"
-                  style={{ background: C.olive800, color: C.offwhite }}>
-                  <ArrowRight size={14} strokeWidth={2.5} />
-                </span>
-              </motion.span>
+                View All Classes
+              </motion.button>
             </Link>
           </FadeUp>
         )}
@@ -930,7 +917,7 @@ function SpreadSection() {
                 width:  "clamp(200px, 23vw, 330px)",
                 height: "clamp(240px, 28vw, 400px)",
                 border: "none",
-                boxShadow: "0 12px 48px rgba(44,24,16,0.28), 0 2px 8px rgba(44,24,16,0.14)",
+                boxShadow: "0 12px 48px rgba(16,4,10,0.28), 0 2px 8px rgba(16,4,10,0.14)",
               }}
             >
               <Image
@@ -976,25 +963,6 @@ function SpreadSection() {
             a place for fresh bakes, familiar faces, and mornings worth
             slowing down for.
           </p>
-          <Link href="/products">
-            <motion.span
-              whileHover={{ 
-                scale: 1.02,
-                boxShadow: "0 4px 16px rgba(44,24,16,0.15)"
-              }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="inline-flex items-center px-7 py-3 text-sm font-semibold tracking-wide rounded-2xl cursor-pointer"
-              style={{
-                background: "rgba(253,246,236,0.95)",
-                color: "#2C1810",
-                fontFamily: "var(--font-body), system-ui, sans-serif",
-                border: "2px solid #2C1810",
-              }}
-            >
-              Shop Now
-            </motion.span>
-          </Link>
         </motion.div>
       </div>
     </section>
@@ -1015,17 +983,22 @@ export default function HomePage() {
   const [videoReady, setVideoReady] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const { isAuthenticated } = useAuth();
 
   useEffect(() => {
-    catalogService.getProducts({ ordering: "-created_at" }).then(r => {
-      const all = r.results;
-      setProducts(all.slice(0,3));
-      // Pick 1-3 random products for Today's Specials
-      const shuffled = [...all].sort(() => Math.random() - 0.5);
-      setSpecials(shuffled.slice(0, Math.min(3, shuffled.length)));
-    }).catch(()=>{});
-    classesService.getClasses({ page:1 }).then(r => setClasses(r.results.slice(0,3))).catch(()=>{});
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    // Use mock data - first 6 products, first 3 classes (no randomization)
+    setProducts(mockProducts.slice(0, 6));
+    
+    // First 3 for Today's Specials
+    setSpecials(mockProducts.slice(0, 3));
+    
+    // First 3 classes
+    setClasses(mockClasses.slice(0, 3));
   }, []);
 
   useEffect(() => {
@@ -1075,73 +1048,44 @@ export default function HomePage() {
   return (
     <div style={{ background: C.pageBg }}>
       {/* ══════════════════════════════════════════════════════════════
-          STICKY NAVBAR - Transparent in hero, cream when scrolled
+          STICKY NAVBAR - Transparent in hero, dark maroon when scrolled
           ══════════════════════════════════════════════════════════════ */}
       <motion.nav
         initial={{ y: 0 }}
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
-          background: isScrolled ? "rgba(253,246,236,0.98)" : "transparent",
-          backdropFilter: isScrolled ? "blur(12px)" : "none",
-          borderBottom: isScrolled ? "1px solid rgba(196,154,74,0.3)" : "none",
-          boxShadow: isScrolled ? "0 2px 12px rgba(44,24,16,0.08)" : "none",
+          background: mounted && isScrolled ? "rgba(26,7,16,0.98)" : "transparent",
+          backdropFilter: mounted && isScrolled ? "blur(12px)" : "none",
+          borderBottom: mounted && isScrolled ? "1px solid rgba(185,101,63,0.3)" : "none",
+          boxShadow: mounted && isScrolled ? "0 2px 12px rgba(16,4,10,0.08)" : "none",
         }}
       >
-        <div className="flex items-center justify-between px-6 sm:px-8 lg:px-10 py-4">
+        <div className="relative flex h-[72px] items-center justify-between px-6 sm:px-8 lg:px-10">
           {/* Left: Logo */}
-          <Link href="/" className="flex items-baseline gap-0 leading-none">
-            <span style={{ 
-              fontFamily:"var(--font-display), Georgia, serif", 
-              fontSize:"20px", 
-              fontWeight:600, 
-              color: isScrolled ? "#2C1810" : "#FDF6EC", 
-              letterSpacing:"-0.03em",
-              transition: "color 0.5s ease"
-            }}>Ten</span>
-            <span style={{ 
-              fontFamily:"var(--font-display), Georgia, serif", 
-              fontSize:"20px", 
-              fontWeight:400, 
-              color: isScrolled ? "#2C1810" : "#FDF6EC", 
-              letterSpacing:"0.01em",
-              transition: "color 0.5s ease"
-            }}>Baskets</span>
+          <Link href="/" className="leading-none">
+            <BrandLogo />
           </Link>
 
-          {/* Right: Hours + Address + Join Button + Hamburger */}
+          <HeaderInfo />
+
+          {/* Right: Join Button + Hamburger */}
           <div className="flex items-center gap-6 sm:gap-8">
-            {/* Hours */}
-            <div className="hidden sm:block text-right">
-              <p className="text-xs font-semibold leading-5 uppercase tracking-wide transition-colors duration-500" 
-                style={{ color: isScrolled ? "#2C1810" : "#FDF6EC" }}>
-                MON–FRI 7:00 AM – 8:00 PM<br />
-                SAT–SUN 8:00 AM – 6:00 PM
-              </p>
-            </div>
-            {/* Address */}
-            <div className="hidden md:block text-right">
-              <p className="text-xs font-semibold leading-5 transition-colors duration-500" 
-                style={{ color: isScrolled ? "#2C1810" : "#FDF6EC" }}>
-                Fhulbari-11, Pokhara<br />
-                Gandaki Province, Nepal
-              </p>
-            </div>
             {/* Join TenBaskets button */}
             {!isAuthenticated && (
               <Link href="/login">
                 <motion.span
                   whileHover={{ 
                     scale: 1.02,
-                    boxShadow: isScrolled ? "0 4px 16px rgba(44,24,16,0.15)" : "0 4px 16px rgba(253,246,236,0.3)"
+                    boxShadow: mounted && isScrolled ? "0 4px 16px rgba(16,4,10,0.15)" : "0 4px 16px rgba(248,250,252,0.3)"
                   }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.25, ease: "easeOut" }}
                   className="hidden sm:inline-flex items-center px-7 py-3 text-sm font-semibold tracking-wide rounded-2xl cursor-pointer"
                   style={{
-                    background: "rgba(253,246,236,0.95)",
-                    color: "#2C1810",
+                    background: "rgba(185,101,63,0.95)",
+                    color: "#FFF6F8",
                     fontFamily: "var(--font-body), system-ui, sans-serif",
-                    border: `2px solid ${isScrolled ? "#2C1810" : "rgba(253,246,236,0.9)"}`,
+                    border: "2px solid #B9653F",
                     transition: "all 0.5s ease",
                   }}>
                   Join TenBaskets
@@ -1153,11 +1097,11 @@ export default function HomePage() {
               className="flex flex-col gap-1.5 p-2 rounded"
               aria-label="Open menu">
               <span className="block w-7 h-0.5 rounded-full transition-colors duration-500" 
-                style={{ background: isScrolled ? "#2C1810" : "#FDF6EC" }} />
+                style={{ background: "#FFF6F8" }} />
               <span className="block w-7 h-0.5 rounded-full transition-colors duration-500" 
-                style={{ background: isScrolled ? "#2C1810" : "#FDF6EC" }} />
+                style={{ background: "#FFF6F8" }} />
               <span className="block w-5 h-0.5 rounded-full transition-colors duration-500" 
-                style={{ background: isScrolled ? "#2C1810" : "#FDF6EC" }} />
+                style={{ background: "#FFF6F8" }} />
             </button>
           </div>
         </div>
@@ -1166,20 +1110,20 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════════
           HERO — reference layout
           ══════════════════════════════════════════════════════════════ */}
-      <div ref={heroRef} className="relative overflow-hidden" style={{ height:"100svh", minHeight:"600px" }}>
+      <div ref={heroRef} className="relative overflow-hidden" style={{ height:"100svh", minHeight:"600px", zIndex: 1, isolation: "isolate" }}>
 
         {/* ── CINEMATIC BACKGROUND ─────────────────────────────── */}
         <motion.div style={{ scale: heroScale, willChange:"transform" }}
-          className="absolute inset-0 z-0 overflow-hidden">          <div className="absolute inset-0" style={{ background:"#120A05", zIndex:0 }} />
+          className="absolute inset-0 z-0 overflow-hidden">          <div className="absolute inset-0" style={{ background:"#10040A", zIndex:0 }} />
           {/* Orbs */}
           <div className="absolute rounded-full" style={{ width:700, height:600, right:"-80px", top:"-60px", zIndex:1,
-            background:"radial-gradient(circle at 40% 40%, rgba(196,154,74,0.55) 0%, rgba(180,130,80,0.22) 40%, transparent 70%)",
+            background:"radial-gradient(circle at 40% 40%, rgba(185,101,63,0.55) 0%, rgba(118,22,52,0.22) 40%, transparent 70%)",
             filter:"blur(60px)", animation:"orb-a 12s ease-in-out infinite" }} />
           <div className="absolute rounded-full" style={{ width:800, height:500, left:"10%", top:"20%", zIndex:1,
-            background:"radial-gradient(ellipse at 50% 50%, rgba(196,132,106,0.3) 0%, rgba(160,100,70,0.12) 45%, transparent 70%)",
+            background:"radial-gradient(ellipse at 50% 50%, rgba(209,90,123,0.3) 0%, rgba(209,90,123,0.12) 45%, transparent 70%)",
             filter:"blur(80px)", animation:"orb-b 16s ease-in-out infinite 1.5s" }} />
           <div className="absolute rounded-full" style={{ width:220, height:220, right:"12%", top:"8%", zIndex:1,
-            background:"radial-gradient(circle at 50% 50%, rgba(220,180,100,0.65) 0%, rgba(196,154,74,0.28) 40%, transparent 70%)",
+            background:"radial-gradient(circle at 50% 50%, rgba(185,101,63,0.65) 0%, rgba(185,101,63,0.28) 40%, transparent 70%)",
             filter:"blur(28px)", animation:"orb-a 7s ease-in-out infinite 0.8s" }} />
           {/* ── VIDEO — Native HTML5 smooth fade-in ──────────────── */}
           <div
@@ -1216,10 +1160,10 @@ export default function HomePage() {
             </video>
           </div>
           {/* Very light scrim — keep photo visible like reference */}
-          <div className="absolute inset-0 pointer-events-none" style={{ zIndex:9, background:"rgba(10,6,2,0.32)" }} />
+          <div className="absolute inset-0 pointer-events-none" style={{ zIndex:9, background:"rgba(16,4,10,0.32)" }} />
           {/* Bottom fade for copy legibility */}
           <div className="absolute bottom-0 left-0 right-0 h-64 pointer-events-none" style={{ zIndex:9,
-            background:"linear-gradient(to top, rgba(10,6,2,0.70) 0%, rgba(10,6,2,0.25) 55%, transparent 100%)" }} />
+            background:"linear-gradient(to top, rgba(16,4,10,0.70) 0%, rgba(16,4,10,0.25) 55%, transparent 100%)" }} />
           {/* Film grain */}
           <div className="absolute inset-0 opacity-[0.028] pointer-events-none" style={{ zIndex:10,
             backgroundImage:`url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`, backgroundSize:"160px" }} />
@@ -1234,8 +1178,8 @@ export default function HomePage() {
           {/* ── CENTRE: massive headline ─────────────────────────── */}
           <div className="flex-1 flex items-center justify-center px-4 pt-20">
             <h1 className="font-display uppercase text-center leading-[0.9]"
-              style={{ fontSize:"clamp(3rem,11.5vw,10rem)", color:"#F5ECD7", letterSpacing:"-0.02em",
-                textShadow:"0 2px 24px rgba(10,6,2,0.18)" }}>
+              style={{ fontSize:"clamp(3rem,11.5vw,10rem)", color:"#FFF6F8", letterSpacing:"-0.02em",
+                textShadow:"0 2px 24px rgba(16,4,10,0.18)" }}>
               <span className="block"><StaggerLine text="Good Food." delay={0.35} /></span>
               <span className="block"><StaggerLine text="Brighter Days." delay={0.72} /></span>
             </h1>
@@ -1246,7 +1190,7 @@ export default function HomePage() {
             {/* Bottom-left: description */}
             <motion.p initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay:1.2 }}
               className="text-2xl sm:text-3xl lg:text-4xl leading-tight max-w-[350px] sm:max-w-lg font-light tracking-wide"
-              style={{ color:"rgba(245,236,215,0.98)", fontFamily:"var(--font-display), Georgia, serif", textTransform:"uppercase", letterSpacing:"0.05em" }}>
+              style={{ color:"rgba(248,250,252,0.98)", fontFamily:"var(--font-display), Georgia, serif", textTransform:"uppercase", letterSpacing:"0.05em" }}>
               Life is Short.<br />Eat Cheesecake First.
             </motion.p>
 
@@ -1257,19 +1201,19 @@ export default function HomePage() {
                 <motion.div
                   whileHover={{ 
                     scale: 1.02,
-                    boxShadow: "0 4px 16px rgba(253,246,236,0.3)"
+                    boxShadow: "0 4px 16px rgba(248,250,252,0.3)"
                   }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.25, ease: "easeOut" }}
                   className="inline-flex items-center px-8 py-3 rounded-3xl cursor-pointer"
                   style={{
-                    border: "2px solid rgba(253,246,236,0.9)",
-                    background: "rgba(253,246,236,0.95)",
+                    border: "2px solid rgba(248,250,252,0.9)",
+                    background: "rgba(185,101,63,0.95)",
                   }}
                 >
                   <span className="text-sm font-semibold tracking-wide" 
                     style={{ 
-                      color: "#2C1810",
+                      color: "#FFF6F8",
                       fontFamily: "var(--font-body), system-ui, sans-serif",
                     }}>
                     Order Now
@@ -1290,17 +1234,16 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════════
           FROM OUR MENU — 6 random products from API
           ══════════════════════════════════════════════════════════════ */}
-      <MenuSection products={products} />
+      <div style={{ position: "relative", zIndex: 2, background: C.pageBg }}>
+        <MenuSection products={products} />
+      </div>
 
       {/* ══════════════════════════════════════════════════════════════
           BAKING CLASSES — 3 random classes from API
           ══════════════════════════════════════════════════════════════ */}
-      <BakingClassesSection classes={classes} />
-
-      {/* ══════════════════════════════════════════════════════════════
-          IMAGE MARQUEE — 6 images flowing left continuously
-          ══════════════════════════════════════════════════════════════ */}
-      <ImageMarquee />
+      <div style={{ position: "relative", zIndex: 2, background: C.pageBg }}>
+        <BakingClassesSection classes={classes} />
+      </div>
 
       {/* ══════════════════════════════════════════════════════════════
           CENTRED HEADLINE BREAK
@@ -1328,6 +1271,8 @@ export default function HomePage() {
           ══════════════════════════════════════════════════════════════ */}
       <BentoGrid />
 
+      <ImageMarquee />
+
       {/* ══════════════════════════════════════════════════════════════
           CUSTOMER REVIEWS — testimonials section
           ══════════════════════════════════════════════════════════════ */}
@@ -1340,18 +1285,17 @@ export default function HomePage() {
         {menuOpen && (
           <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
             transition={{ duration:0.35, ease:"easeInOut" }}
-            className="fixed inset-0 flex flex-col" style={{ background:"#F5ECD7", zIndex:100 }}>
+            className="fixed inset-0 flex flex-col" style={{ background:"#1A0710", zIndex:100 }}>
 
             {/* Top bar */}
             <div className="flex items-center justify-between px-6 sm:px-10 pt-6 pb-4 shrink-0">
               <Link href="/" onClick={() => setMenuOpen(false)}>
                 <div className="flex items-baseline gap-0">
-                  <span style={{ fontFamily:"var(--font-display), Georgia, serif", fontSize:"17px", fontWeight:600, color:"#2C1810", letterSpacing:"-0.03em" }}>10</span>
-                  <span style={{ fontFamily:"var(--font-display), Georgia, serif", fontSize:"17px", fontWeight:400, color:"#2C1810", letterSpacing:"0.01em" }}>Baskets</span>
+                  <BrandLogo size={28} />
                 </div>
               </Link>
               <button onClick={() => setMenuOpen(false)} className="p-2 text-2xl leading-none"
-                style={{ color:"#2C1810", fontFamily:"var(--font-display), Georgia, serif" }} aria-label="Close">✕</button>
+                style={{ color:"#FFF6F8", fontFamily:"var(--font-display), Georgia, serif" }} aria-label="Close">✕</button>
             </div>
 
             {/* Centre: nav links + floating photos */}
@@ -1361,8 +1305,14 @@ export default function HomePage() {
                 transition={{ delay:0.2, duration:0.6, ease:[0.22,1,0.36,1] }}
                 className="absolute left-6 sm:left-16 top-1/2 -translate-y-1/2 w-32 sm:w-44 h-40 sm:h-56 rounded-2xl overflow-hidden shadow-xl"
                 style={{ transformOrigin:"bottom right" }}>
-                <div className="w-full h-full flex items-center justify-center text-5xl"
-                  style={{ background:"linear-gradient(135deg,#D4B896,#C4846A)" }}>🧁</div>
+                <Image
+                  src="/section/section1.jpg"
+                  alt="Bakery treats"
+                  fill
+                  sizes="(max-width: 640px) 128px, 176px"
+                  quality={75}
+                  className="object-cover"
+                />
               </motion.div>
 
               {/* Right photo */}
@@ -1370,26 +1320,32 @@ export default function HomePage() {
                 transition={{ delay:0.25, duration:0.6, ease:[0.22,1,0.36,1] }}
                 className="absolute right-6 sm:right-16 top-1/2 -translate-y-1/2 w-32 sm:w-44 h-40 sm:h-56 rounded-2xl overflow-hidden shadow-xl"
                 style={{ transformOrigin:"bottom left" }}>
-                <div className="w-full h-full flex items-center justify-center text-5xl"
-                  style={{ background:"linear-gradient(135deg,#8C6420,#C49A4A)" }}>🍞</div>
+                <Image
+                  src="/section/section2.jpeg"
+                  alt="Fresh bread"
+                  fill
+                  sizes="(max-width: 640px) 128px, 176px"
+                  quality={75}
+                  className="object-cover"
+                />
               </motion.div>
 
               {/* Nav links */}
               <nav className="text-center relative z-10">
                 {[
                   { href:"/",             label:"Home" },
-                  { href:"/products",     label:"Shop" },
+                  { href:"/products",     label:"Menu" },
                   { href:"/classes",      label:"Classes" },
                   { href:"/instructors",  label:"Instructors" },
-                  { href:"/#gallery",     label:"Gallery" },
+                  { href:"/about",        label:"About" },
                 ].map(({ href, label }, i) => (
                   <motion.div key={href}
                     initial={{ opacity:0, y:28 }} animate={{ opacity:1, y:0 }}
                     transition={{ delay:0.1 + i*0.08, duration:0.5, ease:[0.22,1,0.36,1] }}>
                     <Link href={href} onClick={() => setMenuOpen(false)}>
                       <motion.span className="block font-display uppercase cursor-pointer"
-                        style={{ fontSize:"clamp(2.4rem,7vw,5.5rem)", color:"#2C1810", lineHeight:1.08 }}
-                        whileHover={{ color:"#C49A4A", x:8 }} transition={{ duration:0.14 }}>
+                        style={{ fontSize:"clamp(2.4rem,7vw,5.5rem)", color:"#FFF6F8", lineHeight:1.08 }}
+                        whileHover={{ color:"#D15A7B", x:8 }} transition={{ duration:0.14 }}>
                         {label}
                       </motion.span>
                     </Link>
@@ -1404,23 +1360,13 @@ export default function HomePage() {
               className="flex items-end justify-between px-6 sm:px-10 pb-8 gap-4 flex-wrap shrink-0">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-widest mb-1" style={{ color:C.rose }}>Locations</p>
-                <p className="text-xs font-semibold leading-relaxed" style={{ color:"#2C1810" }}>
+                <p className="text-xs font-semibold leading-relaxed" style={{ color:"#FFF6F8" }}>
                   Fhulbari-11, Pokhara<br />Gandaki Province, Nepal
                 </p>
               </div>
-              <Link href="/products" onClick={() => setMenuOpen(false)}>
-                <motion.div whileHover={{ scale:1.03 }} whileTap={{ scale:0.97 }}
-                  className="inline-flex items-stretch overflow-hidden rounded-xl"
-                  style={{ border:"2px solid #2C1810" }}>
-                  <span className="px-5 py-3 text-xs font-bold uppercase tracking-widest" style={{ color:"#2C1810" }}>Order Now</span>
-                  <span className="flex items-center justify-center px-3" style={{ background:"#2C1810", color:"#F5ECD7" }}>
-                    <ArrowRight size={15} strokeWidth={2.5} />
-                  </span>
-                </motion.div>
-              </Link>
               <div className="text-right">
                 <p className="text-[9px] font-bold uppercase tracking-widest mb-1" style={{ color:C.rose }}>Open Hours</p>
-                <p className="text-xs font-semibold leading-relaxed" style={{ color:"#2C1810" }}>
+                <p className="text-xs font-semibold leading-relaxed" style={{ color:"#FFF6F8" }}>
                   MON–FRI &nbsp; 7:00 AM – 8:00 PM<br />SAT–SUN &nbsp; 8:00 AM – 6:00 PM
                 </p>
               </div>

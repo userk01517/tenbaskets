@@ -51,14 +51,14 @@ export default function MyBookingsPage() {
   return (
     <>
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-2xl font-bold text-[#2C1810] mb-6">My Bookings</h1>
+        <h1 className="text-2xl font-bold text-[#FFF6F8] mb-6">My Bookings</h1>
 
         {bookings.length === 0 ? (
           <div className="text-center py-20">
             <div className="text-5xl mb-4">📚</div>
-            <h2 className="text-lg font-semibold text-[#1A0F08] mb-2">No bookings yet</h2>
-            <p className="text-[#8B6F5E] text-sm mb-6">Browse our baking classes and book your first session.</p>
-            <Link href="/classes" className="px-6 py-2.5 bg-[#2C1810] hover:bg-[#1A0F08] text-[#FDF6EC] font-semibold rounded-xl text-sm transition-colors">
+            <h2 className="text-lg font-semibold text-[#F1C0CC] mb-2">No bookings yet</h2>
+            <p className="text-[#C59BA8] text-sm mb-6">Browse our baking classes and book your first session.</p>
+            <Link href="/classes" className="px-6 py-2.5 bg-[#12040A] hover:bg-[#10040A] text-[#FFF6F8] font-semibold rounded-xl text-sm transition-colors">
               Browse Classes
             </Link>
           </div>
@@ -67,18 +67,18 @@ export default function MyBookingsPage() {
             {bookings.map((booking) => {
               const sessionDate = new Date(booking.session.date + "T" + booking.session.start_time);
               return (
-                <div key={booking.id} className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-5">
+                <div key={booking.id} className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-5">
                   <div className="flex items-start justify-between gap-4 mb-3">
                     <div>
-                      <Link href={`/classes/${booking.class_slug}`} className="font-bold text-[#2C1810] hover:text-[#1A0F08] transition-colors">
+                      <Link href={`/classes/${booking.class_slug}`} className="font-bold text-[#FFF6F8] hover:text-[#F1C0CC] transition-colors">
                         {booking.class_title}
                       </Link>
-                      <p className="text-sm text-[#8B6F5E] mt-0.5">
+                      <p className="text-sm text-[#C59BA8] mt-0.5">
                         {sessionDate.toLocaleDateString("en-NP", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
                         {" at "}{booking.session.start_time.slice(0, 5)}
                       </p>
                       {booking.session.venue && (
-                        <p className="text-xs text-[#8B6F5E] mt-0.5">📍 {booking.session.venue}</p>
+                        <p className="text-xs text-[#C59BA8] mt-0.5">📍 {booking.session.venue}</p>
                       )}
                     </div>
                     <Badge label={booking.status} variant={STATUS_BADGE[booking.status]} />
@@ -107,7 +107,7 @@ export default function MyBookingsPage() {
                       </button>
                     )}
 
-                    <p className="text-xs text-[#8B6F5E] ml-auto">
+                    <p className="text-xs text-[#C59BA8] ml-auto">
                       Booked {new Date(booking.created_at).toLocaleDateString("en-NP")}
                     </p>
                   </div>

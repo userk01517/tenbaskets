@@ -60,12 +60,12 @@ export default function InstructorDashboardPage() {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-[#2C1810]">Instructor Dashboard</h1>
-            <p className="text-[#8B6F5E] text-sm mt-0.5">Manage your classes and bookings</p>
+            <h1 className="text-2xl font-bold text-[#FFF6F8]">Instructor Dashboard</h1>
+            <p className="text-[#C59BA8] text-sm mt-0.5">Manage your classes and bookings</p>
           </div>
           <Link
             href="/instructor/classes/new"
-            className="px-4 py-2 bg-[#2C1810] hover:bg-[#1A0F08] text-[#FDF6EC] text-sm font-semibold rounded-xl transition-colors"
+            className="px-4 py-2 bg-[#12040A] hover:bg-[#10040A] text-[#FFF6F8] text-sm font-semibold rounded-xl transition-colors"
           >
             + New Class
           </Link>
@@ -79,22 +79,22 @@ export default function InstructorDashboardPage() {
             { label: "Active Bookings", value: confirmedBookings.length, icon: "✅" },
             { label: "Total Bookings", value: bookings.length, icon: "📋" },
           ].map((stat) => (
-            <div key={stat.label} className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-4 text-center">
+            <div key={stat.label} className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-4 text-center">
               <div className="text-2xl mb-1">{stat.icon}</div>
-              <div className="text-2xl font-bold text-[#2C1810]">{stat.value}</div>
-              <div className="text-xs text-[#8B6F5E] mt-0.5">{stat.label}</div>
+              <div className="text-2xl font-bold text-[#FFF6F8]">{stat.value}</div>
+              <div className="text-xs text-[#C59BA8] mt-0.5">{stat.label}</div>
             </div>
           ))}
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 bg-[#EDD9BA] p-1 rounded-xl mb-6 w-fit">
+        <div className="flex gap-1 bg-[#3A1120] p-1 rounded-xl mb-6 w-fit">
           {(["classes", "bookings"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`px-5 py-2 text-sm font-medium rounded-lg transition-colors capitalize ${
-                activeTab === tab ? "bg-[#FDF6EC] text-[#2C1810] shadow-sm" : "text-[#8B6F5E] hover:text-[#1A0F08]"
+                activeTab === tab ? "bg-[#2D0C19] text-[#FFF6F8] shadow-sm" : "text-[#C59BA8] hover:text-[#F1C0CC]"
               }`}
             >
               {tab} {tab === "classes" ? `(${classes.length})` : `(${bookings.length})`}
@@ -106,34 +106,34 @@ export default function InstructorDashboardPage() {
         {activeTab === "classes" && (
           <div className="space-y-3">
             {classes.length === 0 ? (
-              <div className="text-center py-12 bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA]">
+              <div className="text-center py-12 bg-[#2D0C19] rounded-2xl border border-[#4B1A2F]">
                 <div className="text-4xl mb-3">🎓</div>
-                <p className="text-[#8B6F5E]">You haven't created any classes yet.</p>
-                <Link href="/instructor/classes/new" className="inline-block mt-3 text-[#1A0F08] font-medium text-sm hover:text-[#2C1810]">
+                <p className="text-[#C59BA8]">You haven't created any classes yet.</p>
+                <Link href="/instructor/classes/new" className="inline-block mt-3 text-[#F1C0CC] font-medium text-sm hover:text-[#FFF6F8]">
                   Create your first class →
                 </Link>
               </div>
             ) : (
               classes.map((cls) => (
-                <div key={cls.id} className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-5">
+                <div key={cls.id} className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-5">
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-bold text-[#2C1810] truncate">{cls.title}</h3>
+                        <h3 className="font-bold text-[#FFF6F8] truncate">{cls.title}</h3>
                         <Badge label={cls.level} variant="amber" />
                         <Badge label={cls.is_published ? "Published" : "Draft"} variant={cls.is_published ? "green" : "stone"} />
                       </div>
-                      <p className="text-sm text-[#8B6F5E]">
+                      <p className="text-sm text-[#C59BA8]">
                         Rs. {parseFloat(cls.price).toLocaleString()} · {cls.duration_minutes} min · {cls.mode}
                       </p>
-                      <p className="text-xs text-[#8B6F5E] mt-1">
+                      <p className="text-xs text-[#C59BA8] mt-1">
                         {cls.upcoming_sessions.length} upcoming session{cls.upcoming_sessions.length !== 1 ? "s" : ""}
                         {cls.required_materials.length > 0 && ` · ${cls.required_materials.length} required material${cls.required_materials.length !== 1 ? "s" : ""}`}
                       </p>
                     </div>
                     <Link
                       href={`/classes/${cls.slug}`}
-                      className="shrink-0 text-sm text-[#1A0F08] hover:text-[#2C1810] font-medium"
+                      className="shrink-0 text-sm text-[#F1C0CC] hover:text-[#FFF6F8] font-medium"
                     >
                       View →
                     </Link>
@@ -143,7 +143,7 @@ export default function InstructorDashboardPage() {
                   {cls.upcoming_sessions.length > 0 && (
                     <div className="mt-3 space-y-1.5">
                       {cls.upcoming_sessions.slice(0, 3).map((s) => (
-                        <div key={s.id} className="flex items-center justify-between text-xs text-[#8B6F5E] bg-[#FDF6EC] rounded-lg px-3 py-1.5">
+                        <div key={s.id} className="flex items-center justify-between text-xs text-[#C59BA8] bg-[#2D0C19] rounded-lg px-3 py-1.5">
                           <span>{s.date} at {s.start_time.slice(0, 5)}</span>
                           <span>{s.seats_left}/{s.max_seats} seats left</span>
                         </div>
@@ -160,20 +160,20 @@ export default function InstructorDashboardPage() {
         {activeTab === "bookings" && (
           <div className="space-y-3">
             {bookings.length === 0 ? (
-              <div className="text-center py-12 bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA]">
+              <div className="text-center py-12 bg-[#2D0C19] rounded-2xl border border-[#4B1A2F]">
                 <div className="text-4xl mb-3">📋</div>
-                <p className="text-[#8B6F5E]">No bookings yet for your classes.</p>
+                <p className="text-[#C59BA8]">No bookings yet for your classes.</p>
               </div>
             ) : (
               bookings.map((booking) => {
                 const sessionDate = new Date(booking.session.date + "T" + booking.session.start_time);
                 return (
-                  <div key={booking.id} className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-5">
+                  <div key={booking.id} className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-5">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="font-semibold text-[#2C1810]">{booking.user_name}</p>
-                        <p className="text-xs text-[#8B6F5E]">{booking.user_email}</p>
-                        <p className="text-sm text-[#8B6F5E] mt-1">
+                        <p className="font-semibold text-[#FFF6F8]">{booking.user_name}</p>
+                        <p className="text-xs text-[#C59BA8]">{booking.user_email}</p>
+                        <p className="text-sm text-[#C59BA8] mt-1">
                           <span className="font-medium">{booking.class_title}</span>
                           {" · "}{sessionDate.toLocaleDateString("en-NP", { month: "short", day: "numeric", year: "numeric" })}
                           {" at "}{booking.session.start_time.slice(0, 5)}
@@ -190,7 +190,7 @@ export default function InstructorDashboardPage() {
                           <button
                             onClick={() => handleComplete(booking)}
                             disabled={completingId === booking.id}
-                            className="text-xs font-semibold text-[#1A0F08] hover:text-[#2C1810] disabled:opacity-50"
+                            className="text-xs font-semibold text-[#F1C0CC] hover:text-[#FFF6F8] disabled:opacity-50"
                           >
                             {completingId === booking.id ? "Processing…" : "Mark Completed"}
                           </button>

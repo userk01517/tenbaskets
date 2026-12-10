@@ -4,18 +4,18 @@
 }
 
 const variants: Record<string, { background: string; color: string }> = {
-  rose:   { background: "#F5DDD4", color: "#A86848" },
-  gold:   { background: "#F5E8C8", color: "#8C6420" },
-  green:  { background: "#F5DDD4", color: "#A86848" },   // alias
-  sage:   { background: "#F5DDD4", color: "#8B6F5E" },   // alias
-  olive:  { background: "#EDD9BA", color: "#2C1810" },   // alias
-  beige:  { background: "#EDD9BA", color: "#8B6F5E" },   // alias
-  stone:  { background: "#EDD9BA", color: "#8B6F5E" },   // alias
-  amber:  { background: "#F5E8C8", color: "#8C6420" },   // alias
-  cream:  { background: "#FDF6EC", color: "#8B6F5E" },
+  rose:   { background: "#4B122A", color: "#F1C0CC" },
+  gold:   { background: "#761634", color: "#FFF6F8" },
+  green:  { background: "#4B122A", color: "#F1C0CC" },   // alias
+  sage:   { background: "#4B122A", color: "#EAD9DF" },   // alias
+  olive:  { background: "#3A1120", color: "#FFF6F8" },   // alias
+  beige:  { background: "#3A1120", color: "#C59BA8" },   // alias
+  stone:  { background: "#3A1120", color: "#C59BA8" },   // alias
+  amber:  { background: "#761634", color: "#FFF6F8" },   // alias
+  cream:  { background: "#2D0C19", color: "#C59BA8" },
   red:    { background: "#fde8e8", color: "#9b2c2c" },
-  blue:   { background: "#dbeafe", color: "#1e40af" },
-  purple: { background: "#ede9fe", color: "#6d28d9" },
+  blue:   { background: "#F8E1E7", color: "#761634" },
+  purple: { background: "#4B122A", color: "#F1C0CC" },
 };
 
 export default function Badge({ label, variant = "cream" }: BadgeProps) {

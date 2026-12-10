@@ -48,15 +48,15 @@ export default function EsewaReturnPage() {
   }, [searchParams, clear, router]);
 
   return (
-    <div className="min-h-screen bg-[#F5ECD7] flex items-center justify-center px-4">
-      <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] shadow-sm p-10 max-w-md w-full text-center">
+    <div className="min-h-screen bg-[#1A0710] flex items-center justify-center px-4">
+      <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] shadow-sm p-10 max-w-md w-full text-center">
         {state === "verifying" && (
           <>
             <div className="flex justify-center mb-5">
               <Spinner className="h-12 w-12" />
             </div>
-            <h1 className="text-xl font-bold text-[#2C1810] mb-2">Verifying Payment</h1>
-            <p className="text-[#8B6F5E] text-sm">Please wait while we confirm your eSewa payment…</p>
+            <h1 className="text-xl font-bold text-[#FFF6F8] mb-2">Verifying Payment</h1>
+            <p className="text-[#C59BA8] text-sm">Please wait while we confirm your eSewa payment…</p>
           </>
         )}
 
@@ -67,13 +67,13 @@ export default function EsewaReturnPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h1 className="text-2xl font-black text-[#2C1810] mb-2">Payment Successful! 🎉</h1>
-            <p className="text-[#8B6F5E] text-sm mb-1">Your eSewa payment has been verified.</p>
-            <p className="text-[#8B6F5E] text-xs mb-6">Redirecting to your order in 3 seconds…</p>
+            <h1 className="text-2xl font-black text-[#FFF6F8] mb-2">Payment Successful! 🎉</h1>
+            <p className="text-[#C59BA8] text-sm mb-1">Your eSewa payment has been verified.</p>
+            <p className="text-[#C59BA8] text-xs mb-6">Redirecting to your order in 3 seconds…</p>
             {orderNumber && (
               <Link
                 href={`/orders/${orderNumber}`}
-                className="inline-block px-6 py-3 bg-[#2C1810] hover:bg-[#1A0F08] text-[#FDF6EC] font-bold rounded-xl text-sm transition-colors"
+                className="inline-block px-6 py-3 bg-[#12040A] hover:bg-[#10040A] text-[#FFF6F8] font-bold rounded-xl text-sm transition-colors"
               >
                 View Order →
               </Link>
@@ -88,13 +88,13 @@ export default function EsewaReturnPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </div>
-            <h1 className="text-2xl font-black text-[#2C1810] mb-2">Payment Failed</h1>
-            <p className="text-[#8B6F5E] text-sm mb-6">{message}</p>
+            <h1 className="text-2xl font-black text-[#FFF6F8] mb-2">Payment Failed</h1>
+            <p className="text-[#C59BA8] text-sm mb-6">{message}</p>
             <div className="flex gap-3 justify-center">
-              <Link href="/cart" className="px-5 py-2.5 bg-[#2C1810] hover:bg-[#1A0F08] text-[#FDF6EC] font-bold rounded-xl text-sm transition-colors">
+              <Link href="/cart" className="px-5 py-2.5 bg-[#12040A] hover:bg-[#10040A] text-[#FFF6F8] font-bold rounded-xl text-sm transition-colors">
                 Return to Cart
               </Link>
-              <Link href="/orders" className="px-5 py-2.5 border border-[#D4A574] text-[#2C1810] font-semibold rounded-xl text-sm hover:border-[#D4A574] transition-colors">
+              <Link href="/orders" className="px-5 py-2.5 border border-[#64263E] text-[#FFF6F8] font-semibold rounded-xl text-sm hover:border-[#64263E] transition-colors">
                 My Orders
               </Link>
             </div>

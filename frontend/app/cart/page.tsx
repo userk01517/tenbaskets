@@ -78,16 +78,16 @@ export default function CartPage() {
   return (
     <>
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-2xl font-bold text-[#2C1810] mb-6">
-          Your Cart {itemCount > 0 && <span className="text-[#8B6F5E] font-normal text-lg">({itemCount} items)</span>}
+        <h1 className="text-2xl font-bold text-[#FFF6F8] mb-6">
+          Your Cart {itemCount > 0 && <span className="text-[#C59BA8] font-normal text-lg">({itemCount} items)</span>}
         </h1>
 
         {items.length === 0 ? (
           <div className="text-center py-24">
             <div className="text-6xl mb-4">🛒</div>
-            <h2 className="text-xl font-semibold text-[#1A0F08] mb-2">Your cart is empty</h2>
-            <p className="text-[#8B6F5E] text-sm mb-6">Add some delicious baking products to get started.</p>
-            <Link href="/products" className="px-6 py-3 bg-[#2C1810] hover:bg-[#1A0F08] text-[#FDF6EC] font-semibold rounded-xl text-sm transition-colors">
+            <h2 className="text-xl font-semibold text-[#F1C0CC] mb-2">Your cart is empty</h2>
+            <p className="text-[#C59BA8] text-sm mb-6">Add some delicious baking products to get started.</p>
+            <Link href="/products" className="px-6 py-3 bg-[#12040A] hover:bg-[#10040A] text-[#FFF6F8] font-semibold rounded-xl text-sm transition-colors">
               Browse Products
             </Link>
           </div>
@@ -96,10 +96,10 @@ export default function CartPage() {
             {/* Cart items */}
             <div className="flex-1 space-y-3">
               {items.map((item) => (
-                <div key={item.id} className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-4 flex gap-4">
+                <div key={item.id} className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-4 flex gap-4">
                   {/* Product image */}
                   <Link href={`/products/${item.product.slug}`} className="shrink-0">
-                    <div className="w-20 h-20 rounded-xl bg-[#F5ECD7] overflow-hidden relative">
+                    <div className="w-20 h-20 rounded-xl bg-[#1A0710] overflow-hidden relative">
                       {item.product.image ? (
                         <Image src={item.product.image} alt={item.product.name} fill className="object-cover" sizes="80px" />
                       ) : (
@@ -111,11 +111,11 @@ export default function CartPage() {
                   {/* Info */}
                   <div className="flex-1 min-w-0">
                     <Link href={`/products/${item.product.slug}`}>
-                      <p className="font-semibold text-[#2C1810] text-sm hover:text-[#1A0F08] transition-colors line-clamp-1">
+                      <p className="font-semibold text-[#FFF6F8] text-sm hover:text-[#F1C0CC] transition-colors line-clamp-1">
                         {item.product.name}
                       </p>
                     </Link>
-                    <p className="text-xs text-[#8B6F5E] mb-2">
+                    <p className="text-xs text-[#C59BA8] mb-2">
                       Rs. {parseFloat(item.product.final_price).toLocaleString()} each
                     </p>
 
@@ -125,25 +125,25 @@ export default function CartPage() {
                         <button
                           onClick={() => handleQtyChange(item.id, item.quantity - 1)}
                           disabled={item.quantity <= 1 || updatingId === item.id}
-                          className="w-7 h-7 rounded-lg border border-[#D4A574] text-[#2C1810] hover:bg-[#EDD9BA] disabled:opacity-40 flex items-center justify-center text-sm font-bold"
+                          className="w-7 h-7 rounded-lg border border-[#64263E] text-[#FFF6F8] hover:bg-[#3A1120] disabled:opacity-40 flex items-center justify-center text-sm font-bold"
                         >−</button>
-                        <span className="w-8 text-center text-sm font-semibold text-[#2C1810]">
+                        <span className="w-8 text-center text-sm font-semibold text-[#FFF6F8]">
                           {updatingId === item.id ? "…" : item.quantity}
                         </span>
                         <button
                           onClick={() => handleQtyChange(item.id, item.quantity + 1)}
                           disabled={updatingId === item.id}
-                          className="w-7 h-7 rounded-lg border border-[#D4A574] text-[#2C1810] hover:bg-[#EDD9BA] disabled:opacity-40 flex items-center justify-center text-sm font-bold"
+                          className="w-7 h-7 rounded-lg border border-[#64263E] text-[#FFF6F8] hover:bg-[#3A1120] disabled:opacity-40 flex items-center justify-center text-sm font-bold"
                         >+</button>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <p className="font-bold text-[#2C1810] text-sm">
+                        <p className="font-bold text-[#FFF6F8] text-sm">
                           Rs. {parseFloat(item.line_total).toLocaleString()}
                         </p>
                         <button
                           onClick={() => handleRemove(item.id)}
-                          className="text-[#D4A574] hover:text-red-500 transition-colors"
+                          className="text-[#C59BA8] hover:text-red-500 transition-colors"
                           aria-label="Remove item"
                         >
                           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -159,24 +159,24 @@ export default function CartPage() {
 
             {/* Order summary */}
             <div className="lg:w-80 shrink-0">
-              <div className="bg-[#FDF6EC] rounded-2xl border border-[#EDD9BA] p-6 sticky top-20">
-                <h2 className="font-bold text-[#2C1810] mb-4">Order Summary</h2>
+              <div className="bg-[#2D0C19] rounded-2xl border border-[#4B1A2F] p-6 sticky top-20">
+                <h2 className="font-bold text-[#FFF6F8] mb-4">Order Summary</h2>
 
                 {/* Coupon */}
                 <div className="mb-4">
-                  <label className="block text-xs font-medium text-[#2C1810] mb-1">Coupon code</label>
+                  <label className="block text-xs font-medium text-[#FFF6F8] mb-1">Coupon code</label>
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={couponCode}
                       onChange={(e) => { setCouponCode(e.target.value.toUpperCase()); setCouponPreview(null); }}
                       placeholder="e.g. WELCOME10"
-                      className="flex-1 px-3 py-2 text-sm border border-[#D4A574] rounded-lg bg-[#FDF6EC] focus:outline-none focus:ring-2 focus:ring-[#D4A574] uppercase"
+                      className="flex-1 px-3 py-2 text-sm border border-[#64263E] rounded-lg bg-[#2D0C19] focus:outline-none focus:ring-2 focus:ring-[#64263E] uppercase"
                     />
                     <button
                       onClick={handleApplyCoupon}
                       disabled={applyingCoupon || !couponCode.trim()}
-                      className="px-3 py-2 text-sm bg-[#2C1810] text-[#FDF6EC] rounded-lg hover:bg-[#1A0F08] disabled:opacity-40 font-medium"
+                      className="px-3 py-2 text-sm bg-[#12040A] text-[#FFF6F8] rounded-lg hover:bg-[#10040A] disabled:opacity-40 font-medium"
                     >
                       {applyingCoupon ? "…" : "Apply"}
                     </button>
@@ -184,14 +184,14 @@ export default function CartPage() {
                   {couponPreview && (
                     <div className="mt-2 flex items-center justify-between text-xs">
                       <span className="text-green-600 font-medium">✓ {couponPreview.code} applied</span>
-                      <button onClick={() => { setCouponPreview(null); setCouponCode(""); }} className="text-[#8B6F5E] hover:text-red-500">Remove</button>
+                      <button onClick={() => { setCouponPreview(null); setCouponCode(""); }} className="text-[#C59BA8] hover:text-red-500">Remove</button>
                     </div>
                   )}
                 </div>
 
                 {/* Totals */}
-                <div className="space-y-2 text-sm border-t border-[#EDD9BA] pt-4">
-                  <div className="flex justify-between text-[#2C1810]">
+                <div className="space-y-2 text-sm border-t border-[#4B1A2F] pt-4">
+                  <div className="flex justify-between text-[#FFF6F8]">
                     <span>Subtotal</span>
                     <span>Rs. {subtotal.toLocaleString()}</span>
                   </div>
@@ -201,7 +201,7 @@ export default function CartPage() {
                       <span>−Rs. {parseFloat(couponPreview.discount_applied).toLocaleString()}</span>
                     </div>
                   )}
-                  <div className="flex justify-between font-bold text-[#2C1810] text-base pt-2 border-t border-[#EDD9BA]">
+                  <div className="flex justify-between font-bold text-[#FFF6F8] text-base pt-2 border-t border-[#4B1A2F]">
                     <span>Total</span>
                     <span>Rs. {displayTotal.toLocaleString()}</span>
                   </div>
@@ -212,11 +212,11 @@ export default function CartPage() {
                     const params = couponPreview ? `?coupon=${couponPreview.code}` : "";
                     router.push(`/checkout${params}`);
                   }}
-                  className="w-full mt-5 py-3 bg-[#2C1810] hover:bg-[#1A0F08] text-[#FDF6EC] font-semibold rounded-xl transition-colors"
+                  className="w-full mt-5 py-3 bg-[#12040A] hover:bg-[#10040A] text-[#FFF6F8] font-semibold rounded-xl transition-colors"
                 >
                   Proceed to Checkout →
                 </button>
-                <Link href="/products" className="block text-center text-sm text-[#8B6F5E] hover:text-[#1A0F08] mt-3">
+                <Link href="/products" className="block text-center text-sm text-[#C59BA8] hover:text-[#F1C0CC] mt-3">
                   Continue Shopping
                 </Link>
               </div>
